@@ -1,5 +1,5 @@
 body {
-	margin: 0;
+	margin: 0 auto;
  }
  html {
 	scroll-behavior: smooth;
@@ -7,11 +7,25 @@ body {
 
 html {
 	box-sizing: border-box;
+	background-color: #FFFFFF;
 }
 
 *, *::before, *::after {
 	box-sizing: inherit;
 }
+
+ul {
+	display: block;
+	list-style-type: none;
+	margin-block-start: 0px;
+	margin-block-end: 0px;
+	margin-inline-start: 0px;
+	margin-inline-end: 0px;
+	padding-inline-start: 0px;
+	unicode-bidi: isolate;
+	
+}
+
 /* montserrat-regular - latin */
 
 @font-face {
@@ -54,3 +68,259 @@ html {
 	font-weight: 400;
 	src: url('../../assets/fonts/allura-v21-latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
  }
+
+:root {
+	/* color: var(--color-...)*/
+
+	--color-static-white: #FFFFFF;
+	--color-static-white-40: #FFFFFF66;
+	--color-static-white-20: #FFFFFF33;
+	--color-primary: #FF4646;
+	--color-primary-10: #FF46461A;
+	--color-dark: #181C29;
+	--color-tag-purple: #4361FF;
+	--color-tag-pink: #FF43F7;
+	--color-tag-green: #06A44F;
+	--color-content-background: #ECF3F8;
+	--color-overlay: #181C29CC;
+}
+
+body {
+	background-color: var(--color-static-white);
+}
+
+main {
+	background-color: var(--color-primary);
+	border-radius: 20px;
+}
+
+h1 {
+	font-family: Montserrat;
+	font-size: 32px;
+	font-weight: 600;
+	line-height:  48px;
+	letter-spacing: 0.18em; /* 18% */
+	text-transform: uppercase;
+}
+
+h2 {
+	font-family: Montserrat;
+	font-size: 24px;
+	font-weight: 600;
+	line-height:  152%;
+	letter-spacing:  0.16em; /* 16% */
+	text-transform: uppercase;
+}
+
+h3 {
+	font-family: Montserrat;
+	font-size: 16px;
+	font-weight: 600;
+	line-height:  152%;
+	letter-spacing:  0.08em; /* 8% */
+	text-transform: uppercase;
+}
+
+h4 {
+	font-family: Montserrat;
+	font-size: 12px;
+	font-weight: 600;
+	line-height:  130%;
+	letter-spacing:  0.05em; /* 5% */
+	text-transform: uppercase;
+}
+
+p {
+	font-family: Montserrat;
+	font-size: 16px;
+	font-weight: 400;
+	line-height:  148%;
+}
+
+a {
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.action-large {
+	font-family: Montserrat;
+	font-size: 24px;
+	font-weight: 600;
+	line-height:  152%;
+	letter-spacing:  0.16em; /* 16% */
+	text-transform: uppercase;
+}
+
+.action-small {
+	font-family: Montserrat;
+	font-size: 12px;
+	font-weight: 600;
+	line-height:  130%;
+	letter-spacing:  0.05em; /* 5% */
+	text-transform: uppercase;
+}
+
+.caption {
+	font-family: Allura;
+	font-size: 24px;
+	font-weight: 400;
+	line-height:  100%;
+	letter-spacing:  0.05em; /* 5% */
+	color: var(--color-static-white);
+}
+
+.slider-text {
+	font-family: Montserrat;
+	font-size: 80px;
+	font-weight: 600;
+	text-transform: uppercase;
+}
+
+.wrapper-home {
+	width: 1440px;
+}
+
+.header__wrapper {
+	width: 1276px;
+	height: 64px;
+	margin: 0px 82px;
+	display: flex;
+	flex-direction: row;
+	flex-wrap: nowrap;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.header__logo {
+	display: flex;
+	align-items: center;
+	width: 141px;
+   height: 40px;
+	cursor: pointer;
+}
+
+.snowflake {
+	margin: 8px 8px 8px 20px;
+}
+
+.the-gifts{
+	width: 69px;
+	height: 16px;
+	letter-spacing: 0.048em;
+}
+
+.header__nav {
+	width: 376px;
+	height: 40px;
+}
+
+.position {
+	display: flex;
+   justify-content: space-around;
+	margin-top: -5px;
+}
+
+.header__link {
+	color: var(--color-dark);
+}
+
+
+/* HERO */
+.hero {
+	width: 100%; 
+	height: 524px;
+	background-image:
+		url('../../assets/images/bg-snow.png'),
+		url('../../assets/images/bg-ball.png'); 
+	background-size: cover; 
+	background-position: center; 
+	background-repeat: no-repeat;
+	padding: 60px 507px;
+ }
+
+ .hero_container {
+	width: 426px;
+	height: 404px;
+	display: flex;
+   flex-direction: column;
+   align-items: center;
+ }
+
+ .merry-p{
+	margin-top: 60px;
+ }
+
+ .h1_color {
+	color: var(--color-static-white);
+	text-align: center;
+	letter-spacing: 0.17em;
+	margin-top: -12px;
+   margin-bottom: -4px;
+ }
+
+ .btn {
+	color: #fff;
+	width: 235px;
+	height: 56px;
+	background: var(--color-dark);
+	border-radius: 21px;
+	cursor: pointer;
+	transition: all .3s;
+	font-family: Montserrat;
+	font-weight: 600;
+	text-transform: uppercase;
+}
+
+.new-p {
+	margin: -6px;
+}
+
+/*ABOUT*/
+
+.about {
+	width: 100%; 
+	height: 648px;
+	background-image:
+		url('../../assets/images/bg-snow.png'); 
+	background-size: cover; 
+	background-position: center; 
+	background-repeat: no-repeat;
+	padding: 5px 5px;
+ }
+
+.about_container {
+	width: 1276px;
+	height: 528px;
+	background-color: var(--color-static-white);
+	padding-left: 59px;
+   border-radius: 18px;
+   margin: 57px 78px;
+	display: flex;
+   align-items: center;
+   justify-content: space-between;
+}
+
+.about_wrap {
+	width: 426px;
+	height: 328px;
+	margin-top: 112px;
+   margin-right: 151px;
+}
+
+.about_p {
+	color: var(--color-primary);
+}
+
+.h2_color {
+	color: var(--color-dark);
+}
+
+.bloc_b {
+	width: 100%; 
+	height: 528px;
+	background-image:
+		url('../../assets/images/santa.png'); 
+	border-radius: 18px;
+}
+
+/*SLIDER*/
