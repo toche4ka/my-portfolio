@@ -203,6 +203,13 @@ a {
 	cursor: pointer;
 }
 
+.header__logo:active{
+	background: #06A44F1A;
+	border: 1px solid #06A44F;
+	border-style: dotted;
+	border-radius: 5px;
+}
+
 .snowflake {
 	margin: 8px 8px 8px 20px;
 }
@@ -226,8 +233,20 @@ a {
 
 .header__link {
 	color: var(--color-dark);
+	padding: 12px 20px;
 }
 
+.header__link:hover{
+	background-color: var(--color-primary-10);
+   border-radius: 5px;
+	color: var(--color-primary);
+}
+
+.header__link:active{
+	background: #06A44F1A;
+	border: 1px solid #06A44F;
+	border-style: dotted;
+}
 
 /* HERO */
 .hero {
@@ -400,6 +419,15 @@ a {
 	align-items: center; 
 }
 
+.diam:hover{
+	background-color: var(--color-static-white);
+	color: var(--color-primary);
+}
+
+.arrlef:active{
+	background-color: var(--color-primary);
+}
+
 /*BEST*/
 
 .best {
@@ -507,6 +535,10 @@ a {
 	.text_h3 {
 		padding: 0px 20px;
 		margin: 0;
+	}
+
+	.text_h3:hover {
+		color: var(--color-primary);
 	}
 
 	/*CTA*/
@@ -711,11 +743,25 @@ a {
 	align-content: center;
 }
 
+.social_box:hover{
+
+}
+
+.social_box:active{
+	background: #06A44F1A;
+	border: 1px solid #06A44F;
+	border-style: dotted;
+	border-radius: 10px;
+}
 
 
 .rss {
 	color: var(--color-dark);
 	margin: 11px;
+}
+
+.rss:hover {
+	color: var(--color-primary);
 }
 
 .copyright {
@@ -724,4 +770,5 @@ a {
 
 .icon:hover {
 	transform: scale(1.1);
+	
  }

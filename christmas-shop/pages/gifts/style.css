@@ -205,6 +205,13 @@ a {
 	cursor: pointer;
 }
 
+.header__logo:active{
+	background: #06A44F1A;
+	border: 1px solid #06A44F;
+	border-style: dotted;
+	border-radius: 5px;
+}
+
 .snowflake {
 	margin: 8px 8px 8px 20px;
 }
@@ -228,8 +235,21 @@ a {
 
 .header__link {
 	color: var(--color-dark);
+	padding: 12px 20px;
+	
 }
 
+.header__link:hover{
+	background-color: var(--color-primary-10);
+   border-radius: 10px;
+	color: var(--color-primary);
+}
+
+.header__link:active{
+	background: #06A44F1A;
+	border: 1px solid #06A44F;
+	border-style: dotted;
+}
 
 /*BEST*/
 
@@ -393,6 +413,10 @@ a {
 		margin: 0;
 	}
 
+	.text_h3:hover {
+		color: var(--color-primary);
+	}
+
 /*FOOTER*/
 
 .footer-section{
@@ -510,10 +534,15 @@ a {
 	margin: 11px;
 }
 
+.rss:hover {
+	color: var(--color-primary);
+}
+
 .copyright {
 	margin: 13px 0px 0px 0px;
 }
 
 .icon:hover {
 	transform: scale(1.1);
+
  }
