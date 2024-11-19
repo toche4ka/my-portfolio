@@ -300,8 +300,12 @@ a {
  background: var(--color-static-white);
 }
 
+.btn{
+	margin-top: 16px;
+}
+
 .new-p {
-	margin: -6px;
+	margin: 12px;
 }
 
 /*ABOUT*/
@@ -605,7 +609,7 @@ a {
 }
 
 .button_cta{
-	margin: 19px 2px 20px 0px;
+	margin: 2px 2px 20px 0px;
 }
 
 .coming_soon {
