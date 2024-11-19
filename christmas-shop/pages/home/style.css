@@ -88,6 +88,8 @@ ul {
 
 body {
 	background-color: var(--color-static-white);
+	display: flex;
+	justify-content: center;
 }
 
 main {
@@ -271,6 +273,7 @@ a {
 	font-family: Montserrat;
 	font-weight: 600;
 	text-transform: uppercase;
+	border-style: none;
 }
 
 .btn:hover {

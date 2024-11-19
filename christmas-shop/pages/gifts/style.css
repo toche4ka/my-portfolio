@@ -1,0 +1,519 @@
+body {
+	margin: 0 auto;
+ }
+
+ html {
+	scroll-behavior: smooth;
+}
+
+html {
+	box-sizing: border-box;
+	background-color: #FFFFFF;
+}
+
+*, *::before, *::after {
+	box-sizing: inherit;
+}
+
+ul {
+	display: block;
+	list-style-type: none;
+	margin-block-start: 0px;
+	margin-block-end: 0px;
+	margin-inline-start: 0px;
+	margin-inline-end: 0px;
+	padding-inline-start: 0px;
+	unicode-bidi: isolate;
+	
+}
+
+/* montserrat-regular - latin */
+
+@font-face {
+	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+	font-family: 'Montserrat';
+	font-style: normal;
+	font-weight: 400;
+	src: url('../../assets/fonts/montserrat-v29-latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+ }
+ /* montserrat-600 - latin */
+ @font-face {
+	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+	font-family: 'Montserrat';
+	font-style: normal;
+	font-weight: 600;
+	src: url('../../assets/fonts/montserrat-v29-latin-600.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+ }
+ /* montserrat-700 - latin */
+ @font-face {
+	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+	font-family: 'Montserrat';
+	font-style: normal;
+	font-weight: 700;
+	src: url('../../assets/fonts/montserrat-v29-latin-700.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+ }
+ /* montserrat-900 - latin */
+ @font-face {
+	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+	font-family: 'Montserrat';
+	font-style: normal;
+	font-weight: 900;
+	src: url('../../assets/fonts/montserrat-v29-latin-900.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+ }
+
+ /* allura-regular - latin */
+@font-face {
+	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+	font-family: 'Allura';
+	font-style: normal;
+	font-weight: 400;
+	src: url('../../assets/fonts/allura-v21-latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+ }
+
+:root {
+	/* color: var(--color-...)*/
+
+	--color-static-white: #FFFFFF;
+	--color-static-white-40: #FFFFFF66;
+	--color-static-white-20: #FFFFFF33;
+	--color-primary: #FF4646;
+	--color-primary-10: #FF46461A;
+	--color-dark: #181C29;
+	--color-tag-purple: #4361FF;
+	--color-tag-pink: #FF43F7;
+	--color-tag-green: #06A44F;
+	--color-content-background: #ECF3F8;
+	--color-overlay: #181C29CC;
+}
+
+body {
+	background-color: var(--color-static-white);
+	display: flex;
+	justify-content: center;
+}
+
+main {
+	background-color: var(--color-primary);
+	border-radius: 20px;
+	background-image: url(../../assets/images/bg-garland.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+h1 {
+	font-family: Montserrat;
+	font-size: 32px;
+	font-weight: 600;
+	line-height:  48px;
+	letter-spacing: 0.18em; /* 18% */
+	text-transform: uppercase;
+}
+
+h2 {
+	font-family: Montserrat;
+	font-size: 24px;
+	font-weight: 600;
+	line-height:  152%;
+	letter-spacing:  0.16em; /* 16% */
+	text-transform: uppercase;
+}
+
+h3 {
+	font-family: Montserrat;
+	font-size: 16px;
+	font-weight: 600;
+	line-height:  152%;
+	letter-spacing:  0.08em; /* 8% */
+	text-transform: uppercase;
+}
+
+h4 {
+	font-family: Montserrat;
+	font-size: 12px;
+	font-weight: 600;
+	line-height:  130%;
+	letter-spacing:  0.05em; /* 5% */
+	text-transform: uppercase;
+}
+
+p {
+	font-family: Montserrat;
+	font-size: 16px;
+	font-weight: 400;
+	line-height:  148%;
+}
+
+a {
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.action-large {
+	font-family: Montserrat;
+	font-size: 24px;
+	font-weight: 600;
+	line-height:  152%;
+	letter-spacing:  0.16em; /* 16% */
+	text-transform: uppercase;
+}
+
+.action-small {
+	font-family: Montserrat;
+	font-size: 12px;
+	font-weight: 600;
+	line-height:  130%;
+	letter-spacing:  0.05em; /* 5% */
+	text-transform: uppercase;
+}
+
+.caption {
+	font-family: Allura;
+	font-size: 24px;
+	font-weight: 400;
+	line-height:  100%;
+	letter-spacing:  0.05em; /* 5% */
+	color: var(--color-static-white);
+}
+
+.slider-text {
+	font-family: Montserrat;
+	font-size: 80px;
+	font-weight: 600;
+	text-transform: uppercase;
+}
+
+.wrapper-home {
+	width: 1440px;
+}
+
+.header__wrapper {
+	width: 1276px;
+	height: 64px;
+	margin: 0px 82px;
+	display: flex;
+	flex-direction: row;
+	flex-wrap: nowrap;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.header__logo {
+	display: flex;
+	align-items: center;
+	width: 141px;
+   height: 40px;
+	cursor: pointer;
+}
+
+.snowflake {
+	margin: 8px 8px 8px 20px;
+}
+
+.the-gifts{
+	width: 69px;
+	height: 16px;
+	letter-spacing: 0.048em;
+}
+
+.header__nav {
+	width: 376px;
+	height: 40px;
+}
+
+.position {
+	display: flex;
+   justify-content: space-around;
+	margin-top: -5px;
+}
+
+.header__link {
+	color: var(--color-dark);
+}
+
+
+/*BEST*/
+
+.best {
+	width: 100%;
+	height: 1394px;
+}
+
+.best_container {
+	width: 1276px;
+	height: 1274px;
+	display: flex;
+   flex-direction: column;
+   align-items: center;
+	margin: 0px 0px 0px 82px;
+	padding: 60px 0px 0px 0px;
+}
+
+.achieve {
+	height: 144px;
+   width: 426px;
+	text-align: center;
+	font-family: Montserrat;
+	font-size: 32px;
+	font-weight: 600;
+	line-height: 48px;
+	letter-spacing: 0.18em;
+	text-align: center;
+	text-underline-position: from-font;
+	text-decoration-skip-ink: none;
+	color: var(--color-static-white);
+	margin-top: 0px;
+	margin-bottom: 20px;
+}
+
+.achieve_blok {
+	width: 474px;
+	height: 40px;
+}
+
+.btn {
+	height: 40px;
+	background: var(--color-primary-10);
+	color: var(--color-static-white);
+	border-radius: 15px;
+	border-style: none;
+	cursor: pointer;
+	font-family: Montserrat;
+	font-weight: 600;
+	text-transform: uppercase;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 15.6px;
+	letter-spacing: 0.05em;
+	padding: 12px 20px;
+}
+
+
+.btn:hover {
+ background: var(--color-static-white-20);
+ transition: all .3s;
+}
+
+.btn:nth-child(1){
+	background: var(--color-static-white-20);
+}
+
+.text_btn:not(:last-child) {
+	margin-right: 4px; 
+ }
+
+.card-block {
+	width: 100%;
+	height: 342px;
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	justify-content: space-evenly;
+	gap: 10px;
+	margin-top: 20px;
+}
+
+.card {
+	width: 310px;
+	cursor: pointer;
+	background-color: var(--color-content-background, #ECF3F8);
+	border-radius: 25px;
+}
+
+.card:hover {
+	background: var(--color-tag-green #06A44F1A);
+	border: 1px solid #06A44F;
+	border-style: dotted;
+ }
+
+ .card:active {
+	background: #06A44F1A;
+	border: 1px solid #06A44F;
+	border-style: dotted;
+ }
+
+.ball {
+	height: 230px;
+	background-image:	url('../../assets/images/gift-for-work.png'); 
+   background-size: cover; 
+   background-position: center; 
+   background-repeat: no-repeat;
+	}
+
+.ball_2 {
+	height: 230px;
+	background-image:	url('../../assets/images/gift-for-health.png'); 
+	background-size: cover; 
+	background-position: center; 
+	background-repeat: no-repeat;
+	}
+
+.ball_3 {
+	height: 230px;
+	background-image:	url('../../assets/images/gift-for-work.png'); 
+	background-size: cover; 
+	background-position: center; 
+	background-repeat: no-repeat;
+	}
+
+	.ball_4 {
+		height: 230px;
+		background-image:	url('../../assets/images/gift-for-harmony.png'); 
+		background-size: cover; 
+		background-position: center; 
+		background-repeat: no-repeat;
+		}
+	
+
+	.static {
+		height: 112px;
+		background-color: var(--color-static-white);
+		border-radius: 25px;
+	}
+
+	.for_work {
+		padding: 20px 20px 10px 20px;
+   	margin: 0;
+	}
+
+	.work {
+		color: var(--color-tag-purple);
+	}
+
+	.health {
+		color: var(--color-tag-green);
+
+	}
+
+	.harmony{
+		color: var(--color-tag-pink);
+	}
+
+	.text_h3 {
+		padding: 0px 20px;
+		margin: 0;
+	}
+
+/*FOOTER*/
+
+.footer-section{
+	width: 100%;
+	height: 496px;
+}
+
+.footer-container{
+	width: 1276px;
+	height: 376px;
+	margin: 60px 82px;
+}
+
+.contact-card{
+	width: 100%;
+	height: 204px;
+	display: flex;
+	justify-content: space-between;
+}
+
+.card_tel{
+	width: 417.33px;
+	height: 204px;
+	background: var(--color-content-background);
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+	display: flex;
+   flex-direction: column;
+   align-items: center;
+	border-radius: 25px;
+	cursor: pointer;
+}
+
+.png_1 {
+	width: 80px;
+	height: 80px;
+	background-image: url('../../assets/icons/Group.png');
+	margin-top: 22px;
+}
+
+.tel {
+	margin: 9px 0px 0px 0px;
+}
+
+.card_tel:hover {
+	background: var(--color-tag-green #06A44F1A);
+	border: 1px solid #06A44F;
+	border-style: dotted;
+ }
+
+ .card_tel:active {
+	background: #06A44F1A;
+	border: 1px solid #06A44F;
+	border-style: dotted;
+ }
+
+
+ 
+ .call-link {
+	text-decoration: none; /* Убираем подчеркивание */
+	color: var(--color-dark);
+ }
+ 
+ .call-link:hover {
+	color: var(--color-primary);
+ }
+
+ .call_text {
+	text-align: center;
+ }
+
+ .png_2 {
+	width: 80px;
+	height: 80px;
+	background-image: url('../../assets/icons/Groups.png');
+	margin-top: 22px;
+}
+
+.png_3 {
+	width: 80px;
+	height: 80px;
+	background-image: url('../../assets/icons/shake.png');
+	margin-top: 22px;
+}
+
+.contact_src{
+	width: 100%;
+	height: 112px;
+	margin-top: 60px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.social{
+	width: 196px;
+	height: 40px;
+	display: flex;
+	justify-content: space-between;
+}
+
+.social__list {
+	margin: 2px 0px -2px 12px;
+}
+
+.social_box{
+	width: 40px;
+	height: 40px;
+	align-content: center;
+}
+
+
+
+.rss {
+	color: var(--color-dark);
+	margin: 11px;
+}
+
+.copyright {
+	margin: 13px 0px 0px 0px;
+}
+
+.icon:hover {
+	transform: scale(1.1);
+ }
