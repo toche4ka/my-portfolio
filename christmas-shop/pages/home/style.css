@@ -185,7 +185,7 @@ a {
 }
 
 .header__wrapper {
-	width: 1276px;
+	width: 88.611%; /*1276px*/
 	height: 64px;
 	margin: 0px 82px;
 	display: flex;
@@ -322,7 +322,7 @@ a {
  }
 
 .about_container {
-	width: 1276px;
+	width: 88.611%; /*1276px*/
 	height: 528px;
 	background-color: var(--color-static-white);
 	padding-left: 59px;
@@ -367,7 +367,7 @@ a {
 }
 
 .slider_container {
-	width: 1276px;
+	width: 88.611%; /*1276px*/
 	height: 368px;
    margin: 60px 82px;
 	display: flex;
@@ -386,7 +386,7 @@ a {
 }
 
 .slider_fix {
-	width: 1276px;
+	width: 88.611%; /*1276px*/
 	height: 200px;
 	display: flex;
     flex-direction: row;
@@ -444,7 +444,7 @@ a {
 }
 
 .best_container {
-	width: 1276px;
+	width: 88.611%; /*1276px*/
 	height: 434px;
 	margin: 120px 0px 60px 83px;
 	display: flex;
@@ -559,7 +559,7 @@ a {
 	 }
 
 .section_cta{
-	width: 1276px;
+	width: 88.611%; /*1276px*/
 	height: 548px;
 	padding: 60px 82px;
 }	 
@@ -645,7 +645,7 @@ a {
 }
 
 .footer-container{
-	width: 1276px;
+	width: 88.611%; /*1276px*/
 	height: 376px;
 	margin: 60px 82px;
 }
@@ -776,3 +776,419 @@ a {
 	transform: scale(1.1);
 	
  }
+
+
+ @media screen and (max-width: 1440px) {
+
+	.wrapper-home {
+		width: 100%;
+	}
+
+	.header__wrapper {
+		width: 88.611%; /*1276px*/
+
+	}
+
+	.menu{
+		display: none;
+	}
+
+	.the-gifts{
+		width: 69px;
+	}
+
+	.header__nav {
+		width: 376px;
+	}
+
+/*BEST*/
+
+.best_container {
+	width: 88.611%; /*1276px*/
+
+}
+
+.achieve {
+   width: 426px;
+}
+
+.achieve_blok {
+	width: 474px;
+	
+}
+
+.card-block {
+	width: 100%;
+}
+
+.card {
+	width: 310px;
+}
+
+/*FOOTER*/
+
+.footer-container{
+	width: 88.611%; /*1276px*/
+}
+
+.card_tel{
+	width: 417.33px;
+}
+
+.png_1 {
+	width: 80px;
+}
+
+.png_2 {
+	width: 80px;
+}
+.png_3 {
+	width: 80px;
+}
+
+.social{
+	width: 196px;
+
+}
+
+.social_box{
+	width: 40px;
+}
+
+ }
+
+ @media screen and (max-width: 1060px) {
+
+	.best {
+		height: 600vh;
+  }
+
+
+	.contact-card {
+		width: 100%;
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		margin-top: 59px;
+  }
+
+  .card_tel {
+	width: 100%;
+}
+
+.contact_src {
+	width: 100%;
+	height: 100vh;
+	margin-top: 300px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+ }
+
+
+ @media screen and (max-width: 768px) {
+
+	.wrapper-home {
+		width: 100%;
+	}
+
+	.header__wrapper{
+		width: 97.916%;
+		height: 64px;
+		margin: 0px 8px;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		}
+	
+
+	.header__list {
+		display: none;
+  }
+
+  .header__nav {
+	width: 40px;
+	height: 40px;
+}
+
+.menu {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+   margin-bottom: 9px;
+	padding-right: 10px;
+}
+
+.menu_burger {
+	margin-top: 8px;
+	width: 20px;
+	height: 0px;
+	border: 1px solid var(--color-dark)
+	
+}
+
+/* HERO */
+
+.hero {
+	padding: 60px 171px;
+}
+
+/*ABOUT*/
+
+.about{
+	padding: 60px 0px;
+	
+}
+
+.about_container {
+	width: 97.918%;
+	height: 528px;
+	background-color: var(--color-static-white);
+	border-radius: 18px;
+	margin: 0px 5px 0px 9px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-direction: row;
+}
+
+.about_wrap {
+	width: 256px;
+	height: 436px;
+	margin-right: 0px;
+	margin-top: 113px;
+}
+
+.bloc_b {
+	background-image: none;
+	width: 376px;
+	height: 528px;
+}
+
+.santa__bloc-b {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	border-radius: 18px;
+}
+
+/*SLIDER*/
+
+.slider_container {
+	width: 97.916%;
+	height: 368px;
+	margin: 60px 9px;
+	display: flex;
+	flex-direction: column;
+	align-items: start;
+}
+
+.text-p {
+	margin: 0 auto;
+}
+
+.new_year{
+	margin: auto;
+}
+
+.arrow{
+	margin-left: 619px;
+	margin-top: 20px;
+}
+
+/* BEST */
+
+.best {
+	width: 100%;
+	height: 908px;
+	background-position: bottom;
+	padding: 59px 0px 0px 15px;
+}
+
+.best_container {
+	width: 97.916%;
+	height: 788px;
+	margin: 0;
+}
+
+.best_container p {
+	margin: 0 auto;
+}
+
+.best_container h2 {
+	margin: 14px 0px 20px 6px;
+}
+
+.card-block {
+	width: 86%;
+	gap: 11px 10px;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-around;
+	flex-wrap: wrap;
+	align-items: center;
+}
+
+/*CTA*/
+
+.section_cta{
+	padding: 60px 0px;
+}
+
+.cta_container{
+	margin: 61px 171px;
+}
+
+
+/*FOOTER*/
+
+.contact-card {
+	width: 100%;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin-top: 59px;
+}
+
+
+.footer-section {
+	width: 100%;
+	height: 100%;
+}
+
+.footer-container {
+	width: 100%; 
+	margin: 0px;
+}
+
+.contact_src {
+	margin-top: 321px;
+	height: auto;
+}
+
+.card_tel {
+	width: 100%;
+}
+
+ }
+
+
+ @media screen and (max-width: 380px) {
+
+	html, body {
+		margin: 0; /* Убираем внешние отступы */
+		padding: 0; /* Убираем внутренние отступы */
+		overflow-x: hidden; /* Отключаем горизонтальную прокрутку */
+	 }
+ 
+	.header__wrapper {
+		width: 100%;
+		display: flex;
+		justify-content: space-between;
+		flex-direction: row;
+		align-items: center;
+  }
+  .header__nav {
+	width: 40px;
+	height: 40px;
+
+}
+
+.menu {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	margin-bottom: 9px;
+	padding-right: 26px;
+}
+
+/*HERO*/
+
+.hero {
+	height: 572px;
+	padding: 60px 0px;
+}
+
+.hero_container {
+	width: 364px;
+	height: 452px;
+	margin-left: 8px;
+}
+
+/*ABOUT*/
+.about_container{
+	width: 95.918%;
+	height: 880px;
+	display: grid	;
+	justify-content: center;
+	margin: auto;
+}
+
+.about_wrap {
+	width: 95.789%;
+	height: 352px;
+	padding: 33px 20px 0px 12px;
+   margin: auto;
+}
+
+
+
+.bloc_a {
+	width: 90%;
+	height: 352px;
+}
+
+.bloc_b{
+	width: 364px;
+	margin: 0px 60px 0px 0px;
+}
+
+/*SLIDER*/
+
+
+
+/* BEST */
+
+.best {
+	width: 100%;
+	height: 4676px;
+}
+
+.achieve {
+	width: 95%;
+	height: 20%;
+	margin-bottom: 17px;
+}
+
+.btn{
+	padding: 8px 6px;
+}
+.text_btn:not(:last-child) {
+	margin-right: 0px;
+}
+
+.achieve_blok {
+	 width: 92%; 
+	
+}
+
+.action-large {
+	font-family: Montserrat;
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 146%;
+	letter-spacing: 0.22rem;
+	text-transform: uppercase;
+}
+
+.tel {
+	margin: 10px 0px 0px 0px;
+}
+.contact_src{
+	height: auto;
+	margin: 60px 0px 0px 0px;
+}
+}
