@@ -601,10 +601,20 @@ a {
 	width: 310px;
 }
 
+
+
 /*FOOTER*/
 
 .footer-container{
 	width: 88.611%; /*1276px*/
+	height: auto;
+   margin: 0px 82px;
+   margin-top: 60px;
+}
+
+.footer-section {
+	width: 100%;
+	height: auto;
 }
 
 .card_tel{
@@ -747,6 +757,11 @@ a {
 
 .card_tel {
 	width: 100%;
+}
+
+.contact_src{
+	height: auto;
+	margin-top: 60px;
 }
 
  }
