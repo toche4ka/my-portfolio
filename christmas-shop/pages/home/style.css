@@ -800,6 +800,12 @@ a {
 	.header__nav {
 		width: 376px;
 	}
+/*SLIDER*/
+.slider_container {
+	margin: 60px 84px;
+	display: block;
+	text-align: center;
+}
 
 /*BEST*/
 
@@ -829,6 +835,10 @@ a {
 
 .footer-container{
 	width: 88.611%; /*1276px*/
+}
+
+.footer-section{
+	height: auto;
 }
 
 .card_tel{
