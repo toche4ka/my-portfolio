@@ -6,6 +6,7 @@
 	<title>Home</title>
 	<link rel="stylesheet" href="../home/style.css">
 	<link rel="icon" href="../../assets/images/snowman.png">
+	<script src="../home/index.js"></script>
 </head>
 <body>
 	<div class="wrapper-home">
@@ -16,7 +17,7 @@
 					<h4 class="the-gifts">the gifts</h4>
 				</div>
 				<nav class="header__nav">
-					<ul class="header__list">
+					<ul class="header__list position">
 						<li class="header__item">
 							<h4><a href="../gifts/index.html" class="header__link">gifts</a></h4>
 						</li>
@@ -32,8 +33,8 @@
 					</ul>
 				</nav>
 				<div class="menu">
-					<span class="menu_burger "></span>
-					<span class="menu_burger "></span>
+					<span class="menu_burger"></span>
+					<span id="menu_burger" class="menu_burger"></span>
 				</div>
 			</div>
 		</header>
@@ -131,22 +132,22 @@
 						<div class="timer">
 							<div class="timer_4">
 								<div class="section_timer">
-									<h2 class="timernum">47</h2>
+									<h2 class="timernum days">00</h2>
 									<h4 class="text_timer">days</h4>
 								</div>
 								<span class="pipe"></span>
 								<div class="section_timer">
-									<h2 class="timernum">5</h2>
+									<h2 class="timernum hours">00</h2>
 									<h4 class="text_timer">hours</h4>
 								</div>
 								<span class="pipe"></span>
 								<div class="section_timer">
-									<h2 class="timernum">34</h2>
+									<h2 class="timernum minutes">00</h2>
 									<h4 class="text_timer">minutes</h4>
 								</div>
 								<span class="pipe"></span>
 								<div class="section_timer">
-									<h2 class="timernum">12</h2>
+									<h2 class="timernum seconds">00</h2>
 									<h4 class="text_timer">seconds</h4>
 								</div>
 							</div>
