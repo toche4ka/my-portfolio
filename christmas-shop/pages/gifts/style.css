@@ -312,14 +312,13 @@ a {
 }
 
 
-.btn:hover {
- background: var(--color-static-white-20);
- transition: all .3s;
+
+
+.text_btn_colored{
+	background: var(--color-static-white-20);
+	transition: all .3s;
 }
 
-.btn:nth-child(1){
-	background: var(--color-static-white-20);
-}
 
 .text_btn:not(:last-child) {
 	margin-right: 4px; 
@@ -341,6 +340,10 @@ a {
 	cursor: pointer;
 	background-color: var(--color-content-background, #ECF3F8);
 	border-radius: 25px;
+}
+
+.card_hidden {
+	display: none;
 }
 
 .card:hover {
@@ -393,24 +396,42 @@ a {
 		background-color: var(--color-static-white);
 		border-radius: 25px;
 	}
-
+/*
 	.for_work {
 		padding: 20px 20px 10px 20px;
    	margin: 0;
 	}
+*/
+	.for_work span{
+		padding: 20px 20px 10px 20px;
+   	margin: 0;
+	}
 
-	.work {
+	.for_health {
+		padding: 20px 20px 10px 20px;
+   	margin: 0;
+	}
+
+	.for_harmony{
+		padding: 20px 20px 10px 20px;
+   	margin: 0;
+	}
+
+	.static .for_work {
 		color: var(--color-tag-purple);
+		background: none;
 	}
 
-	.health {
+	.static .for_health{
 		color: var(--color-tag-green);
-
+		background: none;
 	}
 
-	.harmony{
+	.static .for_harmony{
 		color: var(--color-tag-pink);
+		background: none;
 	}
+
 
 	.text_h3 {
 		padding: 0px 20px;
