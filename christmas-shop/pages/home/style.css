@@ -467,6 +467,8 @@ a {
 	border-radius: 25px;
 }
 
+
+
 .card:hover {
 	background: var(--color-tag-green #06A44F1A);
 	border: 1px solid #06A44F;
@@ -777,6 +779,13 @@ a {
 	
  }
 
+ @media (min-width: 1441px) and (max-width: 2000px) {
+ 
+	.menu {
+		display: none;
+  }
+
+}
 
  @media screen and (max-width: 1440px) {
 

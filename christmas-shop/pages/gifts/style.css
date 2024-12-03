@@ -317,6 +317,7 @@ a {
 .text_btn_colored{
 	background: var(--color-static-white-20);
 	transition: all .3s;
+	
 }
 
 
@@ -396,23 +397,8 @@ a {
 		background-color: var(--color-static-white);
 		border-radius: 25px;
 	}
-/*
+
 	.for_work {
-		padding: 20px 20px 10px 20px;
-   	margin: 0;
-	}
-*/
-	.for_work span{
-		padding: 20px 20px 10px 20px;
-   	margin: 0;
-	}
-
-	.for_health {
-		padding: 20px 20px 10px 20px;
-   	margin: 0;
-	}
-
-	.for_harmony{
 		padding: 20px 20px 10px 20px;
    	margin: 0;
 	}
@@ -422,7 +408,7 @@ a {
 		background: none;
 	}
 
-	.static .for_health{
+	.static .for_health {
 		color: var(--color-tag-green);
 		background: none;
 	}
@@ -433,6 +419,7 @@ a {
 	}
 
 
+	
 	.text_h3 {
 		padding: 0px 20px;
 		margin: 0;
@@ -572,8 +559,12 @@ a {
 
  }
 
-
-
+ @media (min-width: 1441px) and (max-width: 2000px) {
+ 
+	.menu {
+		display: none;
+  }
+}
 
  @media screen and (max-width: 1440px) {
 

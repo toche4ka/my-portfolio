@@ -57,7 +57,24 @@ document.querySelectorAll(".header__link").forEach( n=>n.addEventListener('click
 		btnX.classList.remove('active');
 		btnX2.classList.remove('active');
 	}));	
+
+
+// 4 случайные картoчки
 	
+function displayRandomCards() {
+	const allCards = document.querySelectorAll('.card-block .card'); // Все карточки
+	const randomCards = Array.from(allCards) // Преобразуем NodeList в массив
+	  .sort(() => 0.5 - Math.random()) // Перемешиваем массив
+	  .slice(0, 4); // Берем первые 4 карточки
+ 
+	// Скрываем все карточки
+	allCards.forEach(card => card.style.display = 'none');
+ 
+	// Показываем выбранные карточки
+	randomCards.forEach(card => card.style.display = 'block');
+ }
+
+ displayRandomCards();
 }
 
 

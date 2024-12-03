@@ -38,7 +38,7 @@ window.onload = function() {
 		const showAllStrategies = () => {
 			let strategies = document.querySelectorAll('.card_block .card');
 		
-			strategies.forEach(strategy => {
+			strategy.forEach(strategy => {
 					strategy.classList.remove('card_hidden');
 		  });
 	}
