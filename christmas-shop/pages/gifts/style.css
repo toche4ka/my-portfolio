@@ -800,7 +800,9 @@ body {
 	margin-left: -31px;
 	margin-top: 2px;
 }
-
+.menu{
+	display: block;
+}
 
 .menu_burger {
 	display: block;

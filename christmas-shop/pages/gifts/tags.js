@@ -1,5 +1,5 @@
 window.onload = function() {
-	console.log("Hello");
+	
 
 	const addTagsClickHandler = () => {
 		 document.querySelector('.achieve_blok').addEventListener('click', (e) => {
@@ -38,7 +38,7 @@ window.onload = function() {
 		const showAllStrategies = () => {
 			let strategies = document.querySelectorAll('.card_block .card');
 		
-			strategy.forEach(strategy => {
+			strategies.forEach(strategy => {
 					strategy.classList.remove('card_hidden');
 		  });
 	}
