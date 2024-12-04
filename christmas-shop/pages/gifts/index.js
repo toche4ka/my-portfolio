@@ -3,6 +3,7 @@ import { Article } from "../../js/Article.js";
 window.onload = function() {
 
 let data;
+
 // Загрузка JSON-файла
 // Асинхронная функция для загрузки данных
 async function loadData() {
@@ -22,63 +23,52 @@ async function loadData() {
 	  throw error; // Прокидываем ошибку дальше, если важно
 	}
  }
+
  
-// Вызов функции и привязка к глобальной переменной
- loadData()
-	.then((result) => {
-	  data = result;
-	  console.log('Данные загружены:', data);
-	  processData(); // Вызов другой функции, которая использует `data`
-	})
-	.catch((error) => {
-	  console.error('Ошибка при обработке данных:', error);
-	});
-
-
-// если есть данные то генерируем карточки
-
-function processData() {
+ function processData() {
 	if (data) {
-	  console.log('Обработка данных:', data);
-	  // Используйте `data` здесь
+	  console.log('Данные обработаны');
+	  renderCardsToDom();  // Вызываем рендеринг карточек
 	} else {
 	  console.error('Данные ещё не загружены.');
 	}
  }
-		if (data) {
-			renderCardsToDom();
-		} 
-	
 
-
-	// функции генерации карточек
-	
-	// очищаем блок от сверстанных карточек
-	const getBestContainer = () => {
-		const getCardBlock = document.querySelector('.card-block');
-		getCardBlock.innerHTML ='';
-		return getCardBlock
+ // очищаем блок от сверстанных карточек
+const getBestContainer = () => {
+	const getCardBlock = document.querySelector('.card-block');
+	getCardBlock.innerHTML =''; // Очищаем контейнер
+	return getCardBlock;
+}
+ // Генерация карточек
+const generateCards = (data) => {
+	const articles = [];
+	data.forEach(article => {
+		articles.push(new Article(article))
+	});
+	return articles;
+}
+ 
+  // Функция для рендеринга карточек на страницу
+  const renderCardsToDom = () => {
+	if (data) {  // Проверяем, есть ли данные
+	  let bestContainer = getBestContainer();
+	  generateCards(data).forEach(article => {
+		 bestContainer.append(article.generateArticle(data));  // Добавляем карточки
+		 console.log(article.generateArticle(data));  // Логируем карточку
+	  });
 	}
-
-	const generateCards = (data) => {
-		const articles = [];
-		data.forEach(article => {
-			articles.push(new Article(article))
-		});
-		console.log(data)
-		return articles;
-	}
-
-	const renderCardsToDom = () => {
-		let bestContainer = getBestContainer();
-		console.log(generateCards(data));
-		//.forEach(article => {
-		//	bestContainer.append(article.generateArticle(data))
-		//})
-	}
-
-	
-
+ }
+// Вызов функции и привязка к глобальной переменной
+loadData()
+.then((result) => {
+  data = result;
+  console.log('Данные загружены:', data);
+  processData(); // Вызов другой функции, которая использует `data`
+})
+.catch((error) => {
+  console.error('Ошибка при обработке данных:', error);
+});
 
 
 	
@@ -144,13 +134,15 @@ function processData() {
 
 		  const showAllStrategies = () => {
 			  let strategies = document.querySelectorAll('.card_block .card');
-			  
 			  strategies.forEach(strategy => {
 					  strategy.classList.remove('card_hidden');
 			 });
+			 
 	  }
 	  document.querySelector('.btn').addEventListener('click', showAllStrategies);
-	  
+	  const button = document.querySelector('.btn');
+	  console.log(button); // Проверим, что кнопка найдена
+	  button.addEventListener('click', showAllStrategies);
 
 
   
@@ -172,4 +164,3 @@ function processData() {
 		  });
 	 };
 	}
-	
