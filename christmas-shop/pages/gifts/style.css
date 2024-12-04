@@ -259,13 +259,14 @@ a {
 
 .best {
 	width: 100%;
-	height: 1394px;
+	/*height: 1394px;*/
 }
 
 .best_container {
 	width: 88.611%; /*1276px*/
-	height: 1274px;
+	/*height: 1274px;*/
 	display: flex;
+	height: auto;
    flex-direction: column;
    align-items: center;
 	margin: 0px 0px 0px 82px;
@@ -327,7 +328,7 @@ a {
 
 .card-block {
 	/*width: 100%;*/
-	height: 342px;
+	/*height: 342px;*/
 	display: flex;
 	flex-direction: row;
 	flex-wrap: wrap;
@@ -345,6 +346,10 @@ a {
 
 .card_hidden {
 	display: none;
+}
+
+.card_hidden .active {
+	display: block;
 }
 
 .card:hover {

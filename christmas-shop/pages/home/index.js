@@ -14,10 +14,15 @@ const newYear = new Date(`1 Jan ${currentDate + 1} 00:00:00`);
 
 //Создаем функцию, чтобы определить значение текущего времени секундах по Unix системе(секунды с начала года)
 function totalScoreInSec() {
+	// Текущая дата в миллисекундах (время по Гринвичу)
 	const todayDate = Date.now();
 	
-	//разница между НГ и текущей датой
+	// Устанавливаем дату Нового года (1 января следующего года) в формате UTC
 
+	const currentYear = new Date().getUTCFullYear();
+  	const newYear = new Date(Date.UTC(currentYear + 1, 0, 1)); // 1 января следующего года, UTC
+
+// Разница между Новым годом и текущей датой
 	const dateDifference = newYear - todayDate;
 	
 	//преобразуем общий вывод Юникс числа в дни, часы, минуты и секунды

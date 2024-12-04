@@ -1,4 +1,86 @@
+import { Article } from "../../js/Article.js";
+
 window.onload = function() {
+
+let data;
+// Загрузка JSON-файла
+// Асинхронная функция для загрузки данных
+async function loadData() {
+	try {
+	  // Загружаем файл JSON
+	  const response = await fetch('./gifts.json');
+	  
+	  // Проверяем, успешен ли запрос
+	  if (!response.ok) {
+		 throw new Error(`HTTP ошибка: ${response.status}`);
+	  }
+ 
+	  // Парсим JSON и возвращаем
+	  return await response.json();
+	} catch (error) {
+	  console.error('Ошибка загрузки или парсинга JSON:', error);
+	  throw error; // Прокидываем ошибку дальше, если важно
+	}
+ }
+ 
+// Вызов функции и привязка к глобальной переменной
+ loadData()
+	.then((result) => {
+	  data = result;
+	  console.log('Данные загружены:', data);
+	  processData(); // Вызов другой функции, которая использует `data`
+	})
+	.catch((error) => {
+	  console.error('Ошибка при обработке данных:', error);
+	});
+
+
+// если есть данные то генерируем карточки
+
+function processData() {
+	if (data) {
+	  console.log('Обработка данных:', data);
+	  // Используйте `data` здесь
+	} else {
+	  console.error('Данные ещё не загружены.');
+	}
+ }
+		if (data) {
+			renderCardsToDom();
+		} 
+	
+
+
+	// функции генерации карточек
+	
+	// очищаем блок от сверстанных карточек
+	const getBestContainer = () => {
+		const getCardBlock = document.querySelector('.card-block');
+		getCardBlock.innerHTML ='';
+		return getCardBlock
+	}
+
+	const generateCards = (data) => {
+		const articles = [];
+		data.forEach(article => {
+			articles.push(new Article(article))
+		});
+		console.log(data)
+		return articles;
+	}
+
+	const renderCardsToDom = () => {
+		let bestContainer = getBestContainer();
+		console.log(generateCards(data));
+		//.forEach(article => {
+		//	bestContainer.append(article.generateArticle(data))
+		//})
+	}
+
+	
+
+
+
 	
 	// БУРГЕР МЕНЮ
 	const hamburger = document.querySelector(".menu");
@@ -23,6 +105,7 @@ window.onload = function() {
 			btnX2.classList.remove('active');
 		}));	
 		
+
 
 		// ТЕГИ
 		const addTagsClickHandler = () => {
@@ -58,23 +141,27 @@ window.onload = function() {
 		  clickedTag.classList.remove('text_btn');
 		  }
   
-  
+
 		  const showAllStrategies = () => {
 			  let strategies = document.querySelectorAll('.card_block .card');
-		  
+			  
 			  strategies.forEach(strategy => {
 					  strategy.classList.remove('card_hidden');
 			 });
 	  }
+	  document.querySelector('.btn').addEventListener('click', showAllStrategies);
 	  
+
+
   
 	  const filterStrategyBySelectedTag = (selectedTag) => {
 		  let strategies = document.querySelectorAll('.card-block .card');
 		  
 		  strategies.forEach(strategy => {
 				// Проверяем, есть ли тег, который соответствует выбранному
-				const matchesTag = Array.from(strategy.querySelectorAll('.btn'))
-					 .some(tag => tag.innerText.trim().toLowerCase() === selectedTag.trim().toLowerCase());
+				const matchesTag = Array
+				.from(strategy.querySelectorAll('.btn'))
+				.some(tag => tag.innerText.trim().toLowerCase() === selectedTag.trim().toLowerCase());
 	 
 				// Показываем или скрываем карточку
 				if (matchesTag) {
@@ -83,7 +170,6 @@ window.onload = function() {
 					 strategy.classList.add('card_hidden');
 				}
 		  });
-  
 	 };
 	}
 	
