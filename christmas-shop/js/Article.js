@@ -14,21 +14,31 @@ export class Article {
 	  let template = '';
 	  let article = document.createElement('article');
 	  article.className = 'card';
-	  article.setAttribute('data-id', this.id);
+	//  article.setAttribute('data-id', this.id);
  
 	  // Добавление категории, если она существует
 	  if (this.category) {
-		 template += `<div class="ball">${this.category}</div>`;
+		 template += `<div class="ball"></div>`;
 	  }
  
 	  // Проверка на наличие имени или категории
 	  if (this.name || this.category) {
 		 template += `<div class="static">`;
- 
-		 // Добавляем категорию, если она существует
+
 		 if (this.category) {
-			template += `<h4 class="btn for_health">${this.category}</h4>`;
-		 }
+			const allowedCategories = ['work', 'health', 'harmony'];
+	  
+			// Удаляем префикс "For " и приводим к нижнему регистру
+			const normalizedCategory = this.category.replace(/^For\s+/i, '').toLowerCase();
+	  
+			// Проверяем нормализованное значение
+			if (allowedCategories.includes(normalizedCategory)) {
+				 const dynamicClass = `for_${normalizedCategory}`;
+				 template += `<h4 class="btn ${dynamicClass}">${this.category}</h4>`;
+			} else {
+				 console.warn(`Категория "${this.category}" не поддерживается.`);
+			}
+	  }
  
 		 // Добавляем имя (если оно строковое, итерируем по массиву, если это массив)
 		 if (Array.isArray(this.name)) {
@@ -41,11 +51,7 @@ export class Article {
  
 		 template += `</div>`;
 	  }
- 
-	  // Добавляем описание, если оно существует
-	  if (this.description) {
-		 template += `<p class="description">${this.description}</p>`;
-	  }
+
  
 	  // Вставляем сгенерированный HTML в статью
 	  article.innerHTML = template;

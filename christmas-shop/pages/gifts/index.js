@@ -139,12 +139,6 @@ loadData()
 			 });
 			 
 	  }
-	  document.querySelector('.btn').addEventListener('click', showAllStrategies);
-	  const button = document.querySelector('.btn');
-	  console.log(button); // Проверим, что кнопка найдена
-	  button.addEventListener('click', showAllStrategies);
-
-
   
 	  const filterStrategyBySelectedTag = (selectedTag) => {
 		  let strategies = document.querySelectorAll('.card-block .card');
@@ -153,7 +147,7 @@ loadData()
 				// Проверяем, есть ли тег, который соответствует выбранному
 				const matchesTag = Array
 				.from(strategy.querySelectorAll('.btn'))
-				.some(tag => tag.innerText.trim().toLowerCase() === selectedTag.trim().toLowerCase());
+				.some(tag => tag.innerText.toLowerCase() === selectedTag.toLowerCase());
 	 
 				// Показываем или скрываем карточку
 				if (matchesTag) {
@@ -163,4 +157,6 @@ loadData()
 				}
 		  });
 	 };
+
+	 
 	}
