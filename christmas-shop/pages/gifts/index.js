@@ -5,19 +5,19 @@ window.onload = function() {
 
 let data;
 
-// Загрузка JSON-файла
-// Асинхронная функция для загрузки данных
+// Loading JSON file
+// Asynchronous function to load data
 async function loadData() {
 	try {
 	  // Загружаем файл JSON
 	  const response = await fetch('./gifts.json');
 	  
-	  // Проверяем, успешен ли запрос
+	  // Check if the request is successful
 	  if (!response.ok) {
 		 throw new Error(`HTTP ошибка: ${response.status}`);
 	  }
  
-	  // Парсим JSON и возвращаем
+	  // Parse JSON and return
 	  return await response.json();
 	} catch (error) {
 	  console.error('Ошибка загрузки или парсинга JSON:', error);
@@ -64,7 +64,7 @@ const renderCardsToDom = () => {
 	if (data) {  // Проверяем, есть ли данные
 	  let bestContainer = getBestContainer();
 	  generateCards(data).forEach(article => {
-		 bestContainer.append(article.generateArticle(data));  // Добавляем карточки
+		 bestContainer.append(article.generateArticle());  // Добавляем карточки
 	  });
 	}
 }
@@ -91,7 +91,7 @@ loadData()
 	hamburger.addEventListener ('click', ()=>{
 		hamburger.classList.toggle("active");
 		navMenu.classList.toggle("active");
-		noScroll.classList.add('active'); // Блокируем прокрутку
+		noScroll.classList.add('active'); // Block scrolling
 		btnX.classList.toggle('active');
 		btnX2.classList.toggle('active');
 	});
@@ -99,7 +99,7 @@ loadData()
 	document.querySelectorAll(".header__link").forEach( n=>n.addEventListener('click', () => {
 		hamburger.classList.remove("active");
 		navMenu.classList.remove("active");
-		noScroll.classList.remove('active'); // Разрешаем прокрутку
+		noScroll.classList.remove('active'); // Allow scrolling
 		btnX.classList.remove('active');
 		btnX2.classList.remove('active');
 	}));	
@@ -172,10 +172,10 @@ function addCardsClickHandler() {
   document.querySelector('.card-block').addEventListener('click', (e) => {
     const card = e.target.closest('.card');
     if (card) {
-      // Получаем текст подарка
+      // Get the text of the gift
       const giftName = card.querySelector('.text_h3').innerText;
       
-      // Открыть попап
+      // Open popup
       const popap = new Popap('gift-popap');
       popap.generatePopap(`<h2>${giftName}</h2><p>Gift details here</p>`);
     }

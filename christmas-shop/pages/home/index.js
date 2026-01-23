@@ -10,6 +10,7 @@ const seconds = document.querySelector('.seconds');
 const currentDate = new Date().getFullYear();
 
 //Достаем дату Нового года(текущий год + 1)
+// eslint-disable-next-line no-unused-vars
 const newYear = new Date(`1 Jan ${currentDate + 1} 00:00:00`);
 
 //Создаем функцию, чтобы определить значение текущего времени секундах по Unix системе(секунды с начала года)

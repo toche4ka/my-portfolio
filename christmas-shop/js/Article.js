@@ -1,7 +1,8 @@
 // Создаем конструктор класса обьекта 
 
 export class Article {
-	constructor({ id, name, category, description, superpowers, ...rest }) {
+	constructor({ id, name, category, description, superpowers, _rest }) {
+		console.log(_rest);
 	  this.id = id || ''; // Проверка, если id не передан
 	  this.name = name || ''; // Проверка, если name не передан
 	  this.category = category || ''; // Проверка, если category не передан
