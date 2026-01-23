@@ -14,7 +14,7 @@ export class Article {
 	  let template = '';
 	  let article = document.createElement('article');
 	  article.className = 'card';
-	//  article.setAttribute('data-id', this.id);
+
  
 	  // Добавление категории, если она существует
 	  if (this.category) {

@@ -1,4 +1,5 @@
 import { Article } from "../../js/Article.js";
+import { Popap } from "../../js/Popap.js";
 
 window.onload = function() {
 
@@ -27,8 +28,16 @@ async function loadData() {
  
  function processData() {
 	if (data) {
-	  console.log('Данные обработаны');
-	  renderCardsToDom();  // Вызываем рендеринг карточек
+		renderCardsToDom();  // Вызываем рендеринг карточек
+		addTagsClickHandler(); // Подключаем фильтр ПОСЛЕ загрузки карточек
+		addCardsClickHandler(); // Подключаем попап к карточкам
+		
+		// Активировать 'All' по умолчанию
+		const allButton = document.querySelector('.achieve_blok .btn:first-child');
+		if (allButton) {
+			allButton.classList.add('text_btn_colored');
+			allButton.classList.remove('text_btn');
+		}
 	} else {
 	  console.error('Данные ещё не загружены.');
 	}
@@ -40,7 +49,8 @@ const getBestContainer = () => {
 	getCardBlock.innerHTML =''; // Очищаем контейнер
 	return getCardBlock;
 }
- // Генерация карточек
+
+// Генерация карточек
 const generateCards = (data) => {
 	const articles = [];
 	data.forEach(article => {
@@ -49,30 +59,29 @@ const generateCards = (data) => {
 	return articles;
 }
  
-  // Функция для рендеринга карточек на страницу
-  const renderCardsToDom = () => {
+// Функция для рендеринга карточек на страницу
+const renderCardsToDom = () => {
 	if (data) {  // Проверяем, есть ли данные
 	  let bestContainer = getBestContainer();
 	  generateCards(data).forEach(article => {
 		 bestContainer.append(article.generateArticle(data));  // Добавляем карточки
-		 console.log(article.generateArticle(data));  // Логируем карточку
 	  });
 	}
- }
+}
+
+
 // Вызов функции и привязка к глобальной переменной
 loadData()
 .then((result) => {
   data = result;
-  console.log('Данные загружены:', data);
   processData(); // Вызов другой функции, которая использует `data`
 })
 .catch((error) => {
-  console.error('Ошибка при обработке данных:', error);
+  console.error('Ошибка при загрузке JSON:', error);
 });
 
-
 	
-	// БУРГЕР МЕНЮ
+// БУРГЕР МЕНЮ
 	const hamburger = document.querySelector(".menu");
 	const navMenu = document.querySelector(".header__list");
 	const noScroll = document.querySelector(".wrapper-home");
@@ -88,75 +97,89 @@ loadData()
 	});
 		
 	document.querySelectorAll(".header__link").forEach( n=>n.addEventListener('click', () => {
-			hamburger.classList.remove("active");
-			navMenu.classList.remove("active");
-			noScroll.classList.remove('active'); // Разрешаем прокрутку
-			btnX.classList.remove('active');
-			btnX2.classList.remove('active');
-		}));	
-		
+		hamburger.classList.remove("active");
+		navMenu.classList.remove("active");
+		noScroll.classList.remove('active'); // Разрешаем прокрутку
+		btnX.classList.remove('active');
+		btnX2.classList.remove('active');
+	}));	
 
+// ========== ФИЛЬТР ПО КАТЕГОРИЯМ ==========
 
-		// ТЕГИ
-		const addTagsClickHandler = () => {
-			document.querySelector('.achieve_blok').addEventListener('click', (e) => {
-				 if (e.target.classList.contains('btn')) {  
-					  let clickedTag = e.target;
-					  removeSelectedTags();
-					  selectClickedTag(clickedTag);
-					  if (clickedTag.innerText === 'All') {
-						  showAllStrategies();
-					  } else {
-						  filterStrategyBySelectedTag(clickedTag.innerText);
-					  }
-				 }
-			});
-	  }
-  
-	  addTagsClickHandler();
-  
-  
-	  // удаляем подсвечивание тегов
-	  const removeSelectedTags = () => {
-		  let tags = document.querySelectorAll('.achieve_blok .btn');
-		  tags.forEach(tag => {
-			  tag.classList.remove('text_btn_colored');
-			  tag.classList.add('btn');
-		  });
-	  }
-  
-	  // добавляем подсвечивание тегов
-	  const selectClickedTag = (clickedTag) => {
-		  clickedTag.classList.add('text_btn_colored');
-		  clickedTag.classList.remove('text_btn');
-		  }
-  
+// Подключаем обработчик клика на кнопки фильтра
+const addTagsClickHandler = () => {
+	const container = document.querySelector('.achieve_blok');
+	
+	container.addEventListener('click', (e) => {
+		 if (e.target.classList.contains('btn')) {  
+			  let clickedTag = e.target;
+			  removeSelectedTags();
+			  selectClickedTag(clickedTag);
+			  if (clickedTag.innerText.toLowerCase() === 'all') {
+				  showAllStrategies();
+			  } else {
+				  filterStrategyBySelectedTag(clickedTag.innerText);
+			  }
+		 }
+	});
+}
 
-		  const showAllStrategies = () => {
-			  let strategies = document.querySelectorAll('.card_block .card');
-			  strategies.forEach(strategy => {
-					  strategy.classList.remove('card_hidden');
-			 });
-			 
-	  }
-  
-	  const filterStrategyBySelectedTag = (selectedTag) => {
-		  let strategies = document.querySelectorAll('.card-block .card');
-		  
-		  strategies.forEach(strategy => {
-				// Проверяем, есть ли тег, который соответствует выбранному
-				const matchesTag = Array
-				.from(strategy.querySelectorAll('.btn'))
-				.some(tag => tag.innerText.toLowerCase() === selectedTag.toLowerCase());
-	 
-				// Показываем или скрываем карточку
-				if (matchesTag) {
-					 strategy.classList.remove('card_hidden');
-				} else {
-					 strategy.classList.add('card_hidden');
-				}
-		  });
-	 };
+// удаляем подсвечивание тегов
+const removeSelectedTags = () => {
+	let tags = document.querySelectorAll('.achieve_blok .btn');
+	tags.forEach(tag => {
+		tag.classList.remove('text_btn_colored');
+		tag.classList.add('btn');
+	});
+}
 
-	 
-	}
+// добавляем подсвечивание на активную кнопку
+const selectClickedTag = (clickedTag) => {
+	clickedTag.classList.add('text_btn_colored');
+	clickedTag.classList.remove('text_btn');
+}
+
+// Показываем все карточки
+const showAllStrategies = () => {
+	let strategies = document.querySelectorAll('.card-block .card');
+	strategies.forEach(strategy => {
+		strategy.classList.remove('card_hidden');
+	});
+}
+
+// Фильтруем карточки по выбранной категории
+const filterStrategyBySelectedTag = (selectedTag) => {
+	let strategies = document.querySelectorAll('.card-block .card');
+	
+	strategies.forEach(strategy => {
+		// Проверяем, есть ли тег, который соответствует выбранному
+		const matchesTag = Array
+		.from(strategy.querySelectorAll('.btn'))
+		.some(tag => tag.innerText.toLowerCase() === selectedTag.toLowerCase());
+
+		// Показываем или скрываем карточку
+		if (matchesTag) {
+			 strategy.classList.remove('card_hidden');
+		} else {
+			 strategy.classList.add('card_hidden');
+		}
+	});
+};
+
+// ========== МОДАЛЬНОЕ ОКНО / ПОПАП ==========
+
+function addCardsClickHandler() {
+  document.querySelector('.card-block').addEventListener('click', (e) => {
+    const card = e.target.closest('.card');
+    if (card) {
+      // Получаем текст подарка
+      const giftName = card.querySelector('.text_h3').innerText;
+      
+      // Открыть попап
+      const popap = new Popap('gift-popap');
+      popap.generatePopap(`<h2>${giftName}</h2><p>Gift details here</p>`);
+    }
+  });
+}
+
+};

@@ -434,6 +434,54 @@ a {
 		color: var(--color-primary);
 	}
 
+/*POPAP*/
+
+.overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: var(--color-overlay);
+	transition: 200ms ease-in-out;
+	pointer-events: none;
+	opacity: 1;
+}
+.overlay .active{
+	opacity: 0.8;
+	pointer-events: all;
+} 
+
+.popap {
+	position: relative;
+	border-radius: 10px;
+	background-color: var(--color-content-background);
+	width: 400px;
+	min-width: 364px;
+	height: 514px;
+	overflow: auto;
+}
+
+.popap__close {
+	position: absolute;
+	width: 40px;
+	height: 40px;
+	right: 12px;
+	top: 12px;
+	cursor: pointer;
+	/*background: url('../../assets/icons/close.png');*/
+	/* Inside auto layout */
+	flex: none;
+	order: 2;
+	flex-grow: 0;
+	z-index: 2;
+
+}
+
+
 /*FOOTER*/
 
 .footer-section{
