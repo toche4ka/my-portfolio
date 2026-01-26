@@ -1,5 +1,6 @@
 window.onload = function() {
 
+
 // ТАЙМЕР
 const days = document.querySelector('.days');
 const hours = document.querySelector('.hours');
@@ -82,7 +83,3 @@ function displayRandomCards() {
 
  displayRandomCards();
 }
-
-
-
-

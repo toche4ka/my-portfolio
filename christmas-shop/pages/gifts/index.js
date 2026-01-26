@@ -43,7 +43,7 @@ async function loadData() {
 	}
  }
 
- // очищаем блок от сверстанных карточек
+ // очищаем блок от сверстанных карточек (очистка контейнера)
 const getBestContainer = () => {
 	const getCardBlock = document.querySelector('.card-block');
 	getCardBlock.innerHTML =''; // Очищаем контейнер
@@ -53,8 +53,9 @@ const getBestContainer = () => {
 // Генерация карточек
 const generateCards = (data) => {
 	const articles = [];
-	data.forEach(article => {
-		articles.push(new Article(article))
+	data.forEach((article, index) => {            // ← С индексом!!!!!!
+		  // Передаем весь объект + индекс
+		articles.push(new Article(article, index))
 	});
 	return articles;
 }
@@ -70,15 +71,6 @@ const renderCardsToDom = () => {
 }
 
 
-// Вызов функции и привязка к глобальной переменной
-loadData()
-.then((result) => {
-  data = result;
-  processData(); // Вызов другой функции, которая использует `data`
-})
-.catch((error) => {
-  console.error('Ошибка при загрузке JSON:', error);
-});
 
 	
 // БУРГЕР МЕНЮ
@@ -168,19 +160,126 @@ const filterStrategyBySelectedTag = (selectedTag) => {
 
 // ========== МОДАЛЬНОЕ ОКНО / ПОПАП ==========
 
-function addCardsClickHandler() {
-  document.querySelector('.card-block').addEventListener('click', (e) => {
-    const card = e.target.closest('.card');
-    if (card) {
-      // Get the text of the gift
-      const giftName = card.querySelector('.text_h3').innerText;
-      
-      // Open popup
-      const popap = new Popap('gift-popap');
-      popap.generatePopap(`<h2>${giftName}</h2><p>Gift details here</p>`);
+
+function fillModalContent(gift, index) {
+    const normalizedCategory = gift.category.toLowerCase().replace(/\s+/g, ' ');
+    
+    const categoryClass = {
+        'for work': 'ball',
+        'for health': 'ball_2',
+        'for harmony': 'ball_4',
+        'work': 'ball',
+        'health': 'ball_2',
+        'harmony': 'ball_4'
+    }[normalizedCategory] || 'ball';
+    
+    const categoryColor = {
+        'for work': '#4361FF',
+        'for health': '#06A44F',
+        'for harmony': '#FF43F7',
+        'work': '#4361FF',
+        'health': '#06A44F',
+        'harmony': '#FF43F7'
+    }[normalizedCategory] || '#4361FF';
+    
+       // ========== ГЕНЕРАЦИЯ ЗВЕЗДОЧЕК (SVG СНЕЖИНКИ) ==========
+   function generateStars(value) {
+    const numValue = parseInt(value.toString().replace('+', ''));
+    const filledStars = Math.ceil(numValue / 100);
+    
+    let stars = '';
+    for (let i = 0; i < 5; i++) {
+        if (i < filledStars) {
+            stars += '<span class="star-filled">❄</span>';
+        } else {
+            stars += '<span class="star-empty">❄</span>';
+        }
     }
-  });
+    
+    return stars;
 }
+    
+    // ========== ГЕНЕРАЦИЯ СУПЕРСПОСОБНОСТЕЙ ==========
+    function generateSuperpowers(superpowers) {
+        if (!superpowers) {
+            return '<p style="text-align: center; color: #999;">Superpowers coming soon!</p>';
+        }
+        
+        let html = '<div class="superpowers-grid">';
+        
+        for (let [key, value] of Object.entries(superpowers)) {
+            const cleanValue = value.toString().replace('+', '');
+            
+            // Capitalize first letter: live → Live
+            const capitalizedKey = key.charAt(0).toUpperCase() + key.slice(1).toLowerCase();
+            
+            html += `
+                <div class="superpower-row">
+                    <span class="superpower-name">${capitalizedKey}</span>
+                    <div class="superpower-right">
+                        <span class="superpower-value">+${cleanValue}</span>
+                        <span class="superpower-stars">${generateStars(cleanValue)}</span>
+                    </div>
+                </div>
+            `;
+        }
+        
+        html += '</div>';
+        return html;
+    }
+    
+    // ========== HTML МОДАЛКИ ==========
+    return `
+        <div class="modal-card">
+            <div class="${categoryClass} modal-image"></div>
+            
+            <div class="modal-text">
+                <h4 class="modal-category" style="color: ${categoryColor}">
+                    ${gift.category.toUpperCase()}
+                </h4>
+                
+                <h3 class="modal-title">${gift.name}</h3>
+                
+                <p class="modal-description">${gift.description}</p>
+                
+                <div class="modal-superpowers">
+                    <h4 class="superpowers-title">ADDS SUPERPOWERS TO:</h4>
+                    ${generateSuperpowers(gift.superpowers)}
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function addCardsClickHandler() {
+    document.querySelector('.card-block').addEventListener('click', (e) => {
+        const card = e.target.closest('.card');
+        if (!card) return;
+        
+        const giftIndex = parseInt(card.dataset.index);
+        const gift = data[giftIndex];
+        
+        if (gift) {
+            console.log('Открываем попап для:', gift.name);
+            
+            const content = fillModalContent(gift, giftIndex);
+            const popap = new Popap('gift-popap');
+            popap.generatePopap(content);
+            
+        } else {
+            console.error('Подарок не найден! Index:', giftIndex);
+        }
+    });
+}
+// ========== ИНИЦИАЛИЗАЦИЯ ==========
+loadData()
+    .then((result) => {
+        data = result;
+        processData();
+    })
+    .catch((error) => {
+        console.error('Ошибка при загрузке JSON:', error);
+    });
 
 // ========== КНОПКА ВВЕРХ ==========
 const scrollToTopBtn = document.querySelector('#scrollToTop');
