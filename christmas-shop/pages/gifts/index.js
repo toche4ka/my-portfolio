@@ -5,6 +5,17 @@ window.onload = function() {
 
 let data;
 
+// ========== ФУНКЦИЯ ПЕРЕМЕШИВАНИЯ ==========
+function shuffleArray(array) {
+    const shuffled = [...array];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+        const randomIndex = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[randomIndex]] = [shuffled[randomIndex], shuffled[i]];
+    }
+    return shuffled;
+}
+
+
 // Loading JSON file
 // Asynchronous function to load data
 async function loadData() {
@@ -71,33 +82,8 @@ const renderCardsToDom = () => {
 }
 
 
-
-	
-// БУРГЕР МЕНЮ
-	const hamburger = document.querySelector(".menu");
-	const navMenu = document.querySelector(".header__list");
-	const noScroll = document.querySelector(".wrapper-home");
-	const btnX = document.querySelector('.menu_burger');
-	const btnX2 = document.getElementById('menu_burger');
-		
-	hamburger.addEventListener ('click', ()=>{
-		hamburger.classList.toggle("active");
-		navMenu.classList.toggle("active");
-		noScroll.classList.add('active'); // Block scrolling
-		btnX.classList.toggle('active');
-		btnX2.classList.toggle('active');
-	});
-		
-	document.querySelectorAll(".header__link").forEach( n=>n.addEventListener('click', () => {
-		hamburger.classList.remove("active");
-		navMenu.classList.remove("active");
-		noScroll.classList.remove('active'); // Allow scrolling
-		btnX.classList.remove('active');
-		btnX2.classList.remove('active');
-	}));	
-
 // ========== ФИЛЬТР ПО КАТЕГОРИЯМ ==========
-
+/*
 // Подключаем обработчик клика на кнопки фильтра
 const addTagsClickHandler = () => {
 	const container = document.querySelector('.achieve_blok');
@@ -115,7 +101,48 @@ const addTagsClickHandler = () => {
 		 }
 	});
 }
+*/ 
+function addTagsClickHandler() {
+    const buttons = document.querySelectorAll('.achieve_blok .btn');
+    
+    buttons.forEach(button => {
+        button.addEventListener('click', () => {
+            // Убираем активный класс
+            buttons.forEach(btn => {
+                btn.classList.remove('text_btn_colored');
+                btn.classList.add('text_btn');
+            });
+            
+            // Добавляем активный класс
+            button.classList.add('text_btn_colored');
+            button.classList.remove('text_btn');
+            
+            const category = button.textContent.toLowerCase().trim();
+            
+            let filteredData;
+            
+            if (category === 'all') {
+                filteredData = [...data];
+            } else {
+                filteredData = data.filter(gift => {
+                    const normalized = gift.category.toLowerCase().replace(/\s+/g, ' ');
+                    return normalized.includes(category.replace('for ', ''));
+                });
+            }
+            
+            // Перемешиваем (опционально)
+            // filteredData = shuffleArray(filteredData);
+            
+            // Отрисовываем
+            const container = getBestContainer();
+            generateCards(filteredData).forEach(article => {
+                container.append(article.generateArticle());
+            });
+        });
+    });
+}
 
+/*
 // удаляем подсвечивание тегов
 const removeSelectedTags = () => {
 	let tags = document.querySelectorAll('.achieve_blok .btn');
@@ -157,7 +184,7 @@ const filterStrategyBySelectedTag = (selectedTag) => {
 		}
 	});
 };
-
+*/
 // ========== МОДАЛЬНОЕ ОКНО / ПОПАП ==========
 
 
@@ -274,12 +301,41 @@ function addCardsClickHandler() {
 // ========== ИНИЦИАЛИЗАЦИЯ ==========
 loadData()
     .then((result) => {
-        data = result;
+        // ← ПЕРЕМЕШИВАЕМ ПРИ ЗАГРУЗКЕ!
+        data = shuffleArray(result);
+        
+        console.log('Загружено подарков:', data.length);
+        console.log('Данные перемешаны!');
+        
         processData();
     })
     .catch((error) => {
         console.error('Ошибка при загрузке JSON:', error);
     });
+
+	 // БУРГЕР МЕНЮ
+	const hamburger = document.querySelector(".menu");
+	const navMenu = document.querySelector(".header__list");
+	const noScroll = document.querySelector(".wrapper-home");
+	const btnX = document.querySelector('.menu_burger');
+	const btnX2 = document.getElementById('menu_burger');
+		
+	hamburger.addEventListener ('click', ()=>{
+		hamburger.classList.toggle("active");
+		navMenu.classList.toggle("active");
+		noScroll.classList.add('active'); // Block scrolling
+		btnX.classList.toggle('active');
+		btnX2.classList.toggle('active');
+	});
+		
+	document.querySelectorAll(".header__link").forEach( n=>n.addEventListener('click', () => {
+		hamburger.classList.remove("active");
+		navMenu.classList.remove("active");
+		noScroll.classList.remove('active'); // Allow scrolling
+		btnX.classList.remove('active');
+		btnX2.classList.remove('active');
+	}));	
+
 
 // ========== КНОПКА ВВЕРХ ==========
 const scrollToTopBtn = document.querySelector('#scrollToTop');

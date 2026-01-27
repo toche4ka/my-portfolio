@@ -123,7 +123,7 @@ h3 {
 	font-size: 16px;
 	font-weight: 600;
 	line-height:  152%;
-	letter-spacing:  0.08em; /* 8% */
+	/*letter-spacing:  0.08em; /* 8% */
 	text-transform: uppercase;
 }
 
@@ -296,7 +296,7 @@ a {
 }
 
 .btn {
-	height: 40px;
+/*	height: 40px;*/
 	background: var(--color-primary-10);
 	color: var(--color-static-white);
 	border-radius: 15px;
@@ -337,12 +337,23 @@ a {
 	margin-top: 20px;
 	margin-bottom: 60px;
 }
-
+/*
 .card {
 	width: 310px;
 	cursor: pointer;
 	background-color: var(--color-content-background, #ECF3F8);
 	border-radius: 25px;
+}
+*/
+.card {
+    width: 310px;
+    min-height: 342px;
+    display: flex;
+    flex-direction: column; /* ← ВАЖНО! Сверху вниз */
+    cursor: pointer;
+    background-color: #ECF3F8;
+    border-radius: 25px;
+    overflow: hidden;
 }
 
 .card_hidden {
@@ -397,12 +408,22 @@ a {
 		background-repeat: no-repeat;
 		}
 	
-
+/*
 	.static {
 		height: 112px;
 		background-color: var(--color-static-white);
 		border-radius: 25px;
 	}
+*/
+	.static {
+    height: 112px;
+    background-color: #FFFFFF;
+    border-radius:25px 25px; /* Скругление со всех сторон */
+   /* padding: 20px;*/
+    display: flex;
+    flex-direction: column;
+   
+}
 
 	.for_work {
 		padding: 20px 20px 10px 20px;
@@ -417,11 +438,13 @@ a {
 	.static .for_health {
 		color: var(--color-tag-green);
 		background: none;
+		padding: 0px 17px;
 	}
 
 	.static .for_harmony{
 		color: var(--color-tag-pink);
 		background: none;
+		margin: 4px 3px;
 	}
 
 

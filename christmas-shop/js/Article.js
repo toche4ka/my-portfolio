@@ -41,7 +41,8 @@
         const staticDiv = this.createDomNode('div', 'static');
         
         // Категория
-        const categoryElem = this.createDomNode('h4', 'btn', this.getCategoryCssClass());
+		   const categoryClass = this.getCategoryCssClass();
+        const categoryElem = this.createDomNode('h4', 'btn', categoryClass);
         categoryElem.textContent = this.category;
         
         // Название (может быть массив или строка)
