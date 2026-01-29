@@ -66,20 +66,91 @@ document.querySelectorAll(".header__link").forEach( n=>n.addEventListener('click
 	}));	
 
 
-// 4 случайные картoчки
-	
-function displayRandomCards() {
-	const allCards = document.querySelectorAll('.card-block .card'); // Все карточки
-	const randomCards = Array.from(allCards) // Преобразуем NodeList в массив
-	  .sort(() => 0.5 - Math.random()) // Перемешиваем массив
-	  .slice(0, 4); // Берем первые 4 карточки
- 
-	// Скрываем все карточки
-	allCards.forEach(card => card.style.display = 'none');
- 
-	// Показываем выбранные карточки
-	randomCards.forEach(card => card.style.display = 'block');
- }
+// ========== МОДАЛЬНОЕ ОКНО / ПОПАП ==========
+let data; // данные из JSON
 
- displayRandomCards();
+// Loading JSON file
+async function loadData() {
+    try {
+        const response = await fetch('../../pages/gifts/gifts.json');
+        
+        if (!response.ok) {
+            throw new Error(`HTTP ошибка: ${response.status}`);
+        }
+        
+        return await response.json();
+    } catch (error) {
+        console.error('Ошибка загрузки или парсинга JSON:', error);
+        throw error;
+    }
+}
+
+// Найти подарок по имени 
+function findGiftByName(name) {
+    return data.find(gift => gift.name === name);
+}
+
+// Получить название из карточки
+function getCardName(cardElement) {
+    const nameElement = cardElement.querySelector('.text_h3');
+    return nameElement.textContent.trim();
+}
+
+// Обработчик клика 
+function handleCardClick(event) {
+    const card = event.currentTarget;
+    const giftName = getCardName(card);
+    
+    console.log('Кликнули на карточку:', giftName); // Проверка
+    
+    const giftData = findGiftByName(giftName);
+    console.log('Данные из JSON:', giftData); // Проверка
+    
+    if (giftData) {
+        console.log('Открываем модалку для:', giftName);
+        // openModal(giftData); // Пока закомментируем, функции еще нет
+    } else {
+        console.error('Подарок не найден в JSON!', giftName);
+    }
+}
+
+// Устанавливаем слушатели 
+function setupCardClicks() {
+    const allCards = document.querySelectorAll('.card-block .card'); // ← ИСПРАВЛЕНО!
+    
+    console.log('Найдено карточек:', allCards.length); // Для проверки
+    
+    allCards.forEach(card => {
+        card.addEventListener('click', handleCardClick);
+    });
+}
+
+// Рандом 4 случайные карточки
+function displayRandomCards() {
+    const allCards = document.querySelectorAll('.card-block .card');
+    const randomCards = Array.from(allCards)
+        .sort(() => 0.5 - Math.random())
+        .slice(0, 4);
+    
+    // Скрываем все карточки
+    allCards.forEach(card => card.style.display = 'none');
+    
+    // Показываем выбранные карточки
+    randomCards.forEach(card => card.style.display = 'block');
+}
+
+// ========== ИНИЦИАЛИЗАЦИЯ ==========
+loadData()
+    .then(result => {
+        data = result;
+        console.log('Загружено подарков:', data.length);
+        
+        displayRandomCards();    // Показываем случайные карточки
+        setupCardClicks();       // Устанавливаем слушатели
+    })
+    .catch(error => {
+        console.error('Ошибка инициализации:', error);
+    });
+
+	
 }
