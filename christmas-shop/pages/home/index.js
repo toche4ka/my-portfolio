@@ -108,7 +108,7 @@ function handleCardClick(event) {
     
     if (giftData) {
         console.log('Открываем модалку для:', giftName);
-        // openModal(giftData); // Пока закомментируем, функции еще нет
+         openModal(giftData);
     } else {
         console.error('Подарок не найден в JSON!', giftName);
     }
@@ -153,4 +153,215 @@ loadData()
     });
 
 	
+function createModalContent(gift) {
+    // Главный контейнер
+    const content = document.createElement('div');
+    content.className = 'popap__content';
+    
+    // Карточка модалки
+    const modalCard = document.createElement('div');
+    modalCard.className = 'modal-card';
+    
+    // Изображение
+    const imageDiv = document.createElement('div');
+    const imageClass = getImageClass(gift.category);
+    imageDiv.className = `${imageClass} modal-image`;
+    
+    // Текстовый блок
+    const textDiv = document.createElement('div');
+    textDiv.className = 'modal-text';
+    
+    // Категория
+    const category = document.createElement('h4');
+    category.className = 'modal-category';
+    category.textContent = gift.category.toUpperCase();
+    category.style.color = getCategoryColor(gift.category);
+    
+    // Название
+    const title = document.createElement('h3');
+    title.className = 'modal-title';
+    title.textContent = gift.name;
+    
+    // Описание
+    const description = document.createElement('p');
+    description.className = 'modal-description';
+    description.textContent = gift.description;
+
+	 const superpowersDiv = document.createElement('div');
+    superpowersDiv.className = 'modal-superpowers';
+
+	const superpowersTitle = document.createElement('h4');
+	superpowersTitle.className = 'superpowers-title';
+	superpowersTitle.textContent = 'ADDS SUPERPOWERS TO:';
+
+	const superpowersList = document.createElement('div');
+	superpowersList.className = 'superpowers-grid';
+	superpowersList.innerHTML = generateSuperpowers(gift.superpowers);
+  // Собираем текстовый блок
+	superpowersDiv.append(superpowersTitle, superpowersList);
+	textDiv.append(category, title, description, superpowersDiv);
+    
+    // Собираем карточку
+    modalCard.append(imageDiv, textDiv);
+    
+    // Собираем контент
+    content.append(modalCard);
+    
+    return content;
+}
+
+// Сделать первую букву заглавной
+function capitalizeFirst(str) {
+    return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+}
+
+function getImageClass(category) {
+	// Нормализуем категорию (убираем "For " и приводим к lowercase)
+    const normalized = category.replace(/^For\s+/i, '').toLowerCase();
+    // Класс изображения по категории
+    const classes = {
+    'work': 'ball',
+    'health': 'ball_2',
+    'harmony': 'ball_4'
+};
+    
+    return classes[normalized] || 'ball';
+}
+function getCategoryColor(category) {
+    const normalized = category.replace(/^For\s+/i, '').toLowerCase();
+    
+    const colors = {
+        'work': '#4361FF',
+        'health': '#06A44F',
+        'harmony': '#FF43F7'
+    };
+    
+    return colors[normalized] || '#4361FF'; // ← добавили return!
+}
+       // ========== ГЕНЕРАЦИЯ ЗВЕЗДОЧЕК (SVG СНЕЖИНКИ) ==========
+   function generateStars(value) {
+    const numValue = parseInt(value.toString().replace('+', ''));
+    const filledStars = Math.ceil(numValue / 100);
+    
+    let stars = '';
+    for (let i = 0; i < 5; i++) {
+        if (i < filledStars) {
+            stars += '<span class="star-filled">❄</span>';
+        } else {
+            stars += '<span class="star-empty">❄</span>';
+        }
+    }
+    
+    return stars;
+}
+
+	 // ========== ГЕНЕРАЦИЯ СУПЕРСПОСОБНОСТЕЙ ==========
+	 function generateSuperpowers(superpowers) {
+		  if (!superpowers) {
+				return '<p style="text-align: center; color: #999;">Superpowers coming soon!</p>';
+		  }
+		  
+		  let html = '';
+		  
+		  for (let [key, value] of Object.entries(superpowers)) {
+				const cleanValue = value.toString().replace('+', '');
+				
+				// Capitalize first letter: live → Live
+				const capitalizedKey = key.charAt(0).toUpperCase() + key.slice(1).toLowerCase();
+				
+				html += `
+					 <div class="superpower-row">
+						  <span class="superpower-name">${capitalizedKey}</span>
+						  <div class="superpower-right">
+								<span class="superpower-value">+${cleanValue}</span>
+								<span class="superpower-stars">${generateStars(cleanValue)}</span>
+						  </div>
+					 </div>
+				`;
+		  }
+		  
+		  //html += '</div>';
+		  return html;
+	 }
+
+	function openModal(gift) {
+    console.log('=== openModal НАЧАЛО ===');
+ // Проверяем есть ли уже открытая модалка
+	  const existingOverlay = document.querySelector('.overlay');
+    if (existingOverlay) {
+        existingOverlay.remove(); // Удаляем старую
+    }
+    
+    const overlay = document.createElement('div');
+    overlay.className = 'overlay';
+    console.log('1. overlay создан');
+    
+    const popup = document.createElement('div');
+    popup.className = 'popap';
+    console.log('2. popup создан');
+    
+    const closeBtn = document.createElement('span');
+    closeBtn.className = 'popap__close';
+    closeBtn.innerHTML = `
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M20 3L4 21" stroke="#181C29" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M4 3L20 21" stroke="#181C29" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+    `;
+    console.log('3. closeBtn создан');
+    
+    const content = createModalContent(gift);
+    console.log('4. content создан:', content);
+    
+    popup.append(closeBtn, content);
+    console.log('5. popup собран');
+    
+    overlay.append(popup);
+    console.log('6. overlay собран');
+    
+    document.body.append(overlay);
+    console.log('7. overlay добавлен в body');
+    console.log('7.1 overlay в DOM?', !!document.querySelector('.overlay'));
+     // ← ЗАМЕНЯЕМ блокировку скролла на это:
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden'; // для iOS
+    setTimeout(() => {
+        overlay.classList.add('active');
+        console.log('8. active добавлен');
+        console.log('8.1 overlay.active в DOM?', !!document.querySelector('.overlay.active'));
+    }, 10);
+    
+    setupModalClose(overlay, closeBtn);
+    console.log('=== openModal КОНЕЦ ===');
+}
+
+function setupModalClose(overlay, closeBtn) {
+    function close() {
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';//разблокировка скролла
+        document.documentElement.style.overflow = ''; // для iOS
+        setTimeout(() => {
+            if (overlay.parentNode) {
+                overlay.remove();
+            }
+        }, 300);
+    }
+    
+    // Закрытие по крестику
+    closeBtn.addEventListener('click', close);
+    
+    // Закрытие по overlay
+    overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) close();
+    });
+    
+    // Закрытие по ESC
+    const escHandler = (e) => {
+        if (e.key === 'Escape') {
+            close();
+            document.removeEventListener('keydown', escHandler);
+        }
+    };
+    document.addEventListener('keydown', escHandler);
+}
 }
