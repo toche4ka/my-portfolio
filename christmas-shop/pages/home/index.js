@@ -323,7 +323,7 @@ function getCategoryColor(category) {
     console.log('7. overlay добавлен в body');
     console.log('7.1 overlay в DOM?', !!document.querySelector('.overlay'));
      // ← ЗАМЕНЯЕМ блокировку скролла на это:
-    document.body.style.overflow = 'hidden';
+    document.body.classList.add('modal-open');
     document.documentElement.style.overflow = 'hidden'; // для iOS
     setTimeout(() => {
         overlay.classList.add('active');
@@ -338,7 +338,7 @@ function getCategoryColor(category) {
 function setupModalClose(overlay, closeBtn) {
     function close() {
         overlay.classList.remove('active');
-        document.body.style.overflow = '';//разблокировка скролла
+        document.body.classList.remove('modal-open');//разблокировка скролла
         document.documentElement.style.overflow = ''; // для iOS
         setTimeout(() => {
             if (overlay.parentNode) {
