@@ -1350,59 +1350,6 @@ body {
 	margin: 0px 60px 0px 0px;
 }
 
-/*SLIDER*/
-
-.slider {
-	margin: 0px 10px 0px 0px;
-	padding: 350px 0px 0px 0px;
-}
-
-.arrow {
-	margin-left: 230px;
-	margin-top: 18px;
-}
-/* BEST */
-
-.best {
-	width: 100%;
-	height: 1616px;
-}
-
-.achieve {
-	width: 95%;
-	height: 20%;
-	margin-bottom: 17px;
-}
-
-.btn{
-	padding: 8px 6px;
-}
-.text_btn:not(:last-child) {
-	margin-right: 0px;
-}
-
-.achieve_blok {
-	 width: 92%; 
-	
-}
-
-.action-large {
-	font-family: Montserrat;
-	font-size: 24px;
-	font-weight: 600;
-	line-height: 146%;
-	letter-spacing: 0.22rem;
-	text-transform: uppercase;
-}
-
-.tel {
-	margin: 10px 0px 0px 0px;
-}
-.contact_src{
-	height: auto;
-	margin: 60px 0px 0px 0px;
-}
-
 /*CTA*/
 
 .section_cta {
@@ -1612,4 +1559,98 @@ body.modal-open {
     color: #D1D1D1;
     opacity: 0.4;
     font-size: 14px;
+}
+
+/* ========== SLIDER CONTAINER ========== */
+
+.slider {
+    position: relative;
+    width: 100%;
+    max-width: 800px; /* Подбери под свой дизайн */
+    margin: 0 auto;
+    overflow: hidden; /* ← КРИТИЧНО! Скрывает остальные слайды */
+    padding: 40px 0;
+}
+
+/* Обертка для всех слайдов */
+.slider-wrapper {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    width: 100%; /* ← Важно */
+}
+
+/* Каждый слайд */
+.slide {
+    min-width: 100%; /* ← Каждый слайд = 100% ширины .slider */
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* Текст слайда */
+.slider-text {
+    font-family: Montserrat;
+    font-size: 48px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.22rem;
+    color: var(--color-dark);
+    text-align: center;
+}
+
+/* Изображение */
+.slider_img {
+    max-width: 400px;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* ========== NAVIGATION BUTTONS ========== */
+
+.slider-controls {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 30px;
+    z-index: 10;
+}
+
+.slider-btn {
+    width: 60px;
+    height: 60px;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    padding: 0;
+}
+
+.slider-btn:hover:not(:disabled) {
+    background: var(--color-dark);
+    border-color: var(--color-dark);
+}
+
+.slider-btn:hover:not(:disabled) svg {
+    color: white;
+}
+
+.slider-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.slider-btn svg {
+    width: 24px;
+    height: 24px;
+    color: var(--color-dark);
 }

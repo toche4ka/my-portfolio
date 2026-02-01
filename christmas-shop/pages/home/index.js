@@ -364,4 +364,66 @@ function setupModalClose(overlay, closeBtn) {
     };
     document.addEventListener('keydown', escHandler);
 }
+
+// ========== СЛАЙДЕР ==========
+
+// Переменные
+let currentSlide = 0;
+const totalSlides = 4;
+
+function showSlide(index) {
+    // 1. Проверка границ
+    if (index < 0) index = 0;
+    if (index >= totalSlides) index = totalSlides - 1;
+    
+    currentSlide = index;
+    
+    // 2. Найти контейнер
+    const wrapper = document.querySelector('.slider-wrapper');
+    
+    // 3. Сдвинуть слайдер
+    wrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+    
+    // 4. Обновить класс active на слайдах
+    const slides = document.querySelectorAll('.slide');
+    
+    // Убрать active у всех
+    slides.forEach(slide => slide.classList.remove('active'));
+    
+    // Добавить active к текущему
+    slides[currentSlide].classList.add('active');
+    
+    // 5. Обновить состояние кнопок
+    const prevBtn = document.querySelector('.slider-btn.prev');
+    const nextBtn = document.querySelector('.slider-btn.next');
+    
+    // Отключить prev на первом слайде
+    prevBtn.disabled = currentSlide === 0;
+    
+    // Отключить next на последнем слайде
+    nextBtn.disabled = currentSlide === totalSlides - 1;
+}
+
+// 2. Следующий слайд
+function nextSlide() {
+	showSlide(currentSlide + 1);
+}
+
+// 3. Предыдущий слайд
+function prevSlide() {
+	showSlide(currentSlide - 1);
+}
+
+// 4. Инициализация
+function initSlider() {
+	 // - Найти кнопки prev и next
+	 const prevBtn = document.querySelector('.slider-btn.prev');
+    const nextBtn = document.querySelector('.slider-btn.next');
+    prevBtn.addEventListener('click', prevSlide); // - Повесить слушатели
+    nextBtn.addEventListener('click', nextSlide); // - Показать первый слайд
+    showSlide(0);
+}
+
+// Вызов при загрузке
+initSlider();
 }
