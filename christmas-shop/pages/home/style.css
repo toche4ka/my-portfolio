@@ -438,7 +438,7 @@ a {
 
 .best_container {
 	width: 88.611%; /*1276px*/
-	height: 434px;
+	/*height: 434px;*/
 	margin: 120px 0px 60px 83px;
 	display: flex;
    flex-direction: column;
@@ -447,7 +447,7 @@ a {
 
 .card-block {
 	width: 100%;
-	height: 342px;
+	/*height: 342px;*/
 	display: flex;
 	flex-direction: row;
 	justify-content: space-between;
@@ -902,11 +902,11 @@ a {
 	justify-content: space-around;
 	flex-wrap: wrap;
 }
-
+/*
 	.best {
 		height: 808px;
   }
-
+*/
   /*CTA*/
 
 
@@ -1115,7 +1115,7 @@ body {
 
 .about{
 	padding: 60px 0px;
-	
+	height: auto;
 }
 
 .about_container {
@@ -1153,14 +1153,14 @@ body {
 
 .best {
 	width: 100%;
-	height: 908px;
+	/*height: 908px;*/
 	background-position: bottom;
 	padding: 59px 0px 0px 15px;
 }
 
 .best_container {
 	width: 97.916%;
-	height: 788px;
+	/*height: 788px;*/
 	margin: 0;
 }
 
