@@ -365,65 +365,142 @@ function setupModalClose(overlay, closeBtn) {
     document.addEventListener('keydown', escHandler);
 }
 
-// ========== СЛАЙДЕР ==========
+// ========== SLIDER LOGIC ========== let currentPosition = 0;
+let stepSize = 0;
 
-// Переменные
-let currentSlide = 0;
-const totalSlides = 4;
-
-function showSlide(index) {
-    // 1. Проверка границ
-    if (index < 0) index = 0;
-    if (index >= totalSlides) index = totalSlides - 1;
-    
-    currentSlide = index;
-    
-    // 2. Найти контейнер
-    const wrapper = document.querySelector('.slider-wrapper');
-    
-    // 3. Сдвинуть слайдер
-    wrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
-    
-    // 4. Обновить класс active на слайдах
-    const slides = document.querySelectorAll('.slide');
-    
-    // Убрать active у всех
-    slides.forEach(slide => slide.classList.remove('active'));
-    
-    // Добавить active к текущему
-    slides[currentSlide].classList.add('active');
-    
-    // 5. Обновить состояние кнопок
-    const prevBtn = document.querySelector('.slider-btn.prev');
-    const nextBtn = document.querySelector('.slider-btn.next');
-    
-    // Отключить prev на первом слайде
-    prevBtn.disabled = currentSlide === 0;
-    
-    // Отключить next на последнем слайде
-    nextBtn.disabled = currentSlide === totalSlides - 1;
+function getSliderElements() {
+    return {
+        track: document.querySelector('.slider-track'),
+        viewport: document.querySelector('.slider-viewport'),
+        prevBtn: document.querySelector('.slider-btn.prev'),
+        nextBtn: document.querySelector('.slider-btn.next')
+    };
 }
 
-// 2. Следующий слайд
+function calculateStepSize() {
+    const { track, viewport } = getSliderElements();
+    
+    if (!track || !viewport) {
+        console.error('Slider elements not found!');
+        return 0;
+    }
+    
+    // Ширина одного элемента + gap
+    const item = track.querySelector('.slider-item');
+    if (!item) return 0;
+    
+    const itemWidth = item.offsetWidth;
+    const gap = 40; // Из CSS
+    
+    stepSize = itemWidth + gap;
+    
+    const trackWidth = track.scrollWidth;
+    const viewportWidth = viewport.clientWidth;
+    const maxScroll = trackWidth - viewportWidth;
+    
+    console.log('Slider params:', {
+        itemWidth,
+        stepSize,
+        trackWidth,
+        viewportWidth,
+        maxScroll
+    });
+    
+    return maxScroll;
+}
+
+function updateSliderPosition(newPosition) {
+    const { track } = getSliderElements();
+    const maxScroll = calculateStepSize();
+    
+    // Ограничиваем позицию
+    currentPosition = Math.max(0, Math.min(newPosition, maxScroll));
+    
+    // Применяем сдвиг
+    track.style.transform = `translateX(-${currentPosition}px)`;
+    
+    // Обновляем кнопки
+    updateButtonStates();
+    
+    console.log('Position:', currentPosition, '/', maxScroll);
+}
+
+function updateButtonStates() {
+    const { prevBtn, nextBtn } = getSliderElements();
+    const maxScroll = calculateStepSize();
+    
+    if (!prevBtn || !nextBtn) return;
+    
+    // Отключаем prev если в начале
+    prevBtn.disabled = currentPosition <= 0;
+    
+    // Отключаем next если в конце
+    nextBtn.disabled = currentPosition >= maxScroll - 10; // -10 для допуска
+}
+
 function nextSlide() {
-	showSlide(currentSlide + 1);
+    console.log('Next clicked');
+    const newPosition = currentPosition + stepSize;
+    updateSliderPosition(newPosition);
 }
 
-// 3. Предыдущий слайд
 function prevSlide() {
-	showSlide(currentSlide - 1);
+    console.log('Prev clicked');
+    const newPosition = currentPosition - stepSize;
+    updateSliderPosition(newPosition);
 }
 
-// 4. Инициализация
+function handleResize() {
+    calculateStepSize();
+    currentPosition = 0;
+    updateSliderPosition(0);
+}
+
 function initSlider() {
-	 // - Найти кнопки prev и next
-	 const prevBtn = document.querySelector('.slider-btn.prev');
-    const nextBtn = document.querySelector('.slider-btn.next');
-    prevBtn.addEventListener('click', prevSlide); // - Повесить слушатели
-    nextBtn.addEventListener('click', nextSlide); // - Показать первый слайд
-    showSlide(0);
+    console.log('=== SLIDER INIT ===');
+    
+    const { track, viewport, prevBtn, nextBtn } = getSliderElements();
+    
+    console.log('Elements:', {
+        track: !!track,
+        viewport: !!viewport,
+        prevBtn: !!prevBtn,
+        nextBtn: !!nextBtn
+    });
+    
+    if (!track || !viewport || !prevBtn || !nextBtn) {
+        console.error('❌ Some elements not found!');
+        return;
+    }
+    
+    // Вычисляем параметры
+    calculateStepSize();
+    
+    // Начальное состояние
+    updateSliderPosition(0);
+    
+    // Слушатели на кнопки
+    prevBtn.addEventListener('click', prevSlide);
+    nextBtn.addEventListener('click', nextSlide);
+    
+    console.log('✅ Prev button listener added');
+    console.log('✅ Next button listener added');
+    
+    // Resize
+    let resizeTimeout;
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(handleResize, 200);
+    });
+    
+    console.log('✅ Slider initialized!');
 }
 
-// Вызов при загрузке
-initSlider();
+// Запуск
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSlider);
+} else {
+    initSlider();
+}
+
 }

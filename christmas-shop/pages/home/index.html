@@ -63,54 +63,60 @@
 					</div>
 				</div>
 			</section>
-			<section class="slider">
-				<div class="slider_container">
-					<p class="caption text-p">Become Happier!</p>
+		<div class="slider">
+			<div class="position_text_for_slider"> 
+				<p class="caption text-p">Become Happier!</p>
 					<h2 class="h2_color new_year">in the new 2025</h2>
-					<div class="slider">
-    <!-- Контейнер со всеми слайдами -->
-    <div class="slider-wrapper">
-        <!-- Слайд 1: LIVE -->
-        <div class="slide active">
-            <h5 class="slider-text">Live</h5>
-            <img class="slider_img" src="../../assets/images/snowman.png" alt="snowman">
-        </div>
-        
-        <!-- Слайд 2: CREATE -->
-        <div class="slide">
-            <h5 class="slider-text">Create</h5>
-            <img class="slider_img" src="../../assets/images/christmas-trees.png" alt="christmas-trees">
-        </div>
-        
-        <!-- Слайд 3: LOVE -->
-        <div class="slide">
-            <h5 class="slider-text">Love</h5>
-            <img class="slider_img" src="../../assets/images/christmas-tree-ball.png" alt="christmas-tree-ball">
-        </div>
-        
-        <!-- Слайд 4: DREAM -->
-        <div class="slide">
-            <h5 class="slider-text">Dream</h5>
-            <img class="slider_img" src="../../assets/images/???.png" alt="dream">
+			</div>
+    <!-- Видимая область (overflow: hidden) -->
+    <div class="slider-viewport">
+        <!-- Скроллящаяся лента -->
+        <div class="slider-track">
+            <!-- Слайды (текст + картинка) -->
+            <div class="slider-item">
+                <h5 class="slider-text">Live</h5>
+                <div class="slider-image-container">
+                    <img src="../../assets/images/snowman.png" alt="Live">
+                </div>
+            </div>
+            
+            <div class="slider-item">
+                <h5 class="slider-text">Create</h5>
+                <div class="slider-image-container">
+                    <img src="../../assets/images/christmas-trees.png" alt="Create">
+                </div>
+            </div>
+            
+            <div class="slider-item">
+                <h5 class="slider-text">Love</h5>
+                <div class="slider-image-container">
+                    <img src="../../assets/images/christmas-tree-ball.png" alt="Love">
+                </div>
+            </div>
+            
+            <div class="slider-item">
+                <h5 class="slider-text">Dream</h5>
+                <div class="slider-image-container">
+                    <img src="../../assets/images/fairytale-house.png" alt="Dream">
+                </div>
+            </div>
         </div>
     </div>
     
     <!-- Кнопки навигации -->
     <div class="slider-controls">
-        <button class="slider-btn prev" aria-label="Previous slide">
+        <button class="slider-btn prev" aria-label="Previous">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                 <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2"/>
             </svg>
         </button>
-        <button class="slider-btn next" aria-label="Next slide">
+        <button class="slider-btn next" aria-label="Next">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-     	           <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2"/>
+                <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2"/>
             </svg>
-			</button>
-	  </div>
+        </button>
+    </div>
 </div>
-				</div>
-			</section>
 			<section class="best" id="best">
 				<div class="best_container">
 					<p class="caption text-p">Best Gifts</p>

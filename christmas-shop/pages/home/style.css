@@ -173,13 +173,6 @@ a {
 	color: var(--color-static-white);
 }
 
-.slider-text {
-	font-family: Montserrat;
-	font-size: 80px;
-	font-weight: 600;
-	text-transform: uppercase;
-}
-
 .wrapper-home {
 	width: 1440px;
 }
@@ -817,14 +810,6 @@ a {
 		width: 376px;
 	}
 
-/*SLIDER*/
-
-.slider_container {
-	margin: 60px 84px;
-	display: block;
-	text-align: center;
-}
-
 /*BEST*/
 
 .best_container {
@@ -1164,31 +1149,6 @@ body {
 	object-fit: cover;
 	border-radius: 18px;
 }
-
-/*SLIDER*/
-
-.slider_container {
-	width: 97.916%;
-	height: 368px;
-	margin: 60px 9px;
-	display: flex;
-	flex-direction: column;
-	align-items: start;
-}
-
-.text-p {
-	margin: 0 auto;
-}
-
-.new_year{
-	margin: auto;
-}
-
-.arrow{
-	margin-left: 619px;
-	margin-top: 20px;
-}
-
 /* BEST */
 
 .best {
@@ -1349,6 +1309,7 @@ body {
 	width: 364px;
 	margin: 0px 60px 0px 0px;
 }
+
 
 /*CTA*/
 
@@ -1566,67 +1527,77 @@ body.modal-open {
 .slider {
     position: relative;
     width: 100%;
-    max-width: 800px; /* Подбери под свой дизайн */
-    margin: 0 auto;
-    overflow: hidden; /* ← КРИТИЧНО! Скрывает остальные слайды */
-    padding: 40px 0;
+    background: #FF4757; /* Красный фон как на скрине */
+   padding: 54px 76px;
 }
 
-/* Обертка для всех слайдов */
-.slider-wrapper {
-    display: flex;
+/* ========== VIEWPORT (видимая область) ========== */
+
+.slider-viewport {
+    overflow: hidden;
+    width: 100%;
+    margin-bottom: 20px; /* Отступ для кнопок */
+}
+
+/* ========== TRACK (горизонтальная лента) ========== */
+
+.slider-track {
+    display: flex; /* ← ГОРИЗОНТАЛЬНОЕ РАСПОЛОЖЕНИЕ! */
     transition: transform 0.5s ease-in-out;
-    width: 100%; /* ← Важно */
+    will-change: transform;
 }
 
-/* Каждый слайд */
-.slide {
-    min-width: 100%; /* ← Каждый слайд = 100% ширины .slider */
-    flex-shrink: 0;
+/* ========== SLIDER ITEM ========== */
+
+.slider-item {
+    flex: 0 0 auto;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    justify-content: center;
     gap: 20px;
+    min-width: 400px; /* Фиксированная ширина элемента */
 }
 
-/* Текст слайда */
+/* Текст слева */
 .slider-text {
-    font-family: Montserrat;
-    font-size: 48px;
+    font-family: Montserrat, sans-serif;
+    font-size: 80px;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.22rem;
-    color: var(--color-dark);
-    text-align: center;
+    letter-spacing: 0.05em;
+    color: #FFFFFF;
+    margin: 0;
+    white-space: nowrap; /* Текст в одну строку */
 }
 
-/* Изображение */
-.slider_img {
-    max-width: 400px;
+/* Картинка справа */
+.slider-image-container {
+    width: 200px;
+    height: 200px;
+    border-radius: 20px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.slider-image-container img {
     width: 100%;
-    height: auto;
-    object-fit: contain;
+    height: 100%;
+    object-fit: cover;
 }
 
-/* ========== NAVIGATION BUTTONS ========== */
+/* ========== CONTROLS ========== */
 
 .slider-controls {
-    position: absolute;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
     display: flex;
-    gap: 30px;
-    z-index: 10;
+    justify-content: end;
+    gap: 16px;
 }
 
 .slider-btn {
-    width: 60px;
-    height: 60px;
-    border: 2px solid rgba(255, 255, 255, 0.8);
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.9);
+    width: 56px;
+    height: 56px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.2);
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -1636,12 +1607,8 @@ body.modal-open {
 }
 
 .slider-btn:hover:not(:disabled) {
-    background: var(--color-dark);
-    border-color: var(--color-dark);
-}
-
-.slider-btn:hover:not(:disabled) svg {
-    color: white;
+    background: rgba(255, 255, 255, 0.4);
+    border-color: rgba(255, 255, 255, 0.8);
 }
 
 .slider-btn:disabled {
@@ -1652,5 +1619,28 @@ body.modal-open {
 .slider-btn svg {
     width: 24px;
     height: 24px;
-    color: var(--color-dark);
+    color: #FFFFFF;
+}
+
+/* ========== АДАПТИВ ========== */
+
+@media (max-width: 768px) {
+	.slider{
+		padding: 54px 8px;
+	}
+
+    .slider-item {
+        min-width: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    .slider-item {
+        min-width: 250px;
+        gap: 12px;
+    }
+}
+
+.position_text_for_slider{
+    text-align: center;
 }
